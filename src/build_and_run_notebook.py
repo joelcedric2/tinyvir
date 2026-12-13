@@ -17,7 +17,7 @@ def build_notebook() -> nbformat.NotebookNode:
 
     cells.append(
         new_markdown_cell(
-            "# Phase-1 System-1 Viral Script A/B Scorer — Benchmarks & Evaluation\n\n"
+            "# TinyVir-Sc-v1.0.0 — System-1 Viral Script A/B Scorer Benchmarks & Evaluation\n\n"
             "Reproducible verification notebook loading all precomputed Phase-1 evaluation artifacts "
             "across 4 benchmarks (Creator-Disjoint TikTok Holdout, Strict Zero-Leakage Temporal Forward Test, "
             "Cedric's 89 Scripted YouTube Videos, and 211 Cross-Niche YouTube Shorts), plus Calibration, "
@@ -32,7 +32,7 @@ def build_notebook() -> nbformat.NotebookNode:
             "import pandas as pd\n"
             "pd.set_option('display.max_columns', 20)\n"
             "pd.set_option('display.width', 140)\n\n"
-            "for cand in [Path('.'), Path('experiments'), Path('/home/cedricjoel2/virality-s1/experiments_out')]:\n"
+            "for cand in [Path('.'), Path('experiments'), Path('/home/cedricjoel2/tinyvir/experiments_out')]:\n"
             "    if (cand / 'confounder_control.csv').exists():\n"
             "        EXP_DIR = cand\n"
             "        break\n"
@@ -170,7 +170,7 @@ def execute_notebook(nb: nbformat.NotebookNode) -> nbformat.NotebookNode:
 def main() -> None:
     nb = build_notebook()
     nb = execute_notebook(nb)
-    out_path = Path("/home/cedricjoel2/virality-s1/experiments_out/01_virality_benchmarks.ipynb")
+    out_path = Path("/home/cedricjoel2/tinyvir/experiments_out/01_virality_benchmarks.ipynb")
     nbformat.write(nb, str(out_path))
     print(f"Validated and executed notebook saved to {out_path} ({out_path.stat().st_size} bytes)")
 

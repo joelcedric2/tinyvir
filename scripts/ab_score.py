@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""A/B Viral Script Grader CLI (System-1 Phase-1 Multi-Head Ensemble).
+"""TinyVir-Sc-v1.0.0 — A/B Viral Script Grader CLI (System-1 Phase-1 Multi-Head Ensemble).
 
 Scores and ranks 2-100 unposted draft scripts strictly from spoken text.
-Run directly on Dell with /home/cedricjoel2/virality-s1/.venv/bin/python,
+Run directly on Dell with /home/cedricjoel2/tinyvir/.venv/bin/python,
 or from Mac using `--remote dell`.
 """
 
@@ -482,7 +482,7 @@ def format_table(payload: dict[str, Any]) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Score and A/B-rank draft video scripts.")
+    parser = argparse.ArgumentParser(description="TinyVir-Sc-v1.0.0: Score and A/B-rank draft video scripts.")
     parser.add_argument("--texts", nargs="+", help="Draft scripts passed directly as arguments.")
     parser.add_argument("--files", nargs="+", help="Paths to .txt script files or directories.")
     parser.add_argument("--scripts_json", type=str, help="JSON file of scripts.")
@@ -490,8 +490,8 @@ def main() -> None:
     parser.add_argument("--weights", type=str, default=None, help="e.g. comment=0.35,share=0.25,save=0.15,reach=0.15,like=0.10")
     parser.add_argument("--model", type=str, default="ensemble", choices=["ensemble", "transformer", "bge_mlp", "lgbm"])
     parser.add_argument("--hardened", action="store_true", help="Use Goodhart-hardened v2 models (canonicalized text + 33 features).")
-    parser.add_argument("--models_dir", type=Path, default=Path("/home/cedricjoel2/virality-s1/models"))
-    parser.add_argument("--hf_cache", type=Path, default=Path("/home/cedricjoel2/virality-s1/.hf_cache"))
+    parser.add_argument("--models_dir", type=Path, default=Path("/home/cedricjoel2/tinyvir/models"))
+    parser.add_argument("--hf_cache", type=Path, default=Path("/home/cedricjoel2/tinyvir/.hf_cache"))
     parser.add_argument("--remote", type=str, default=None, help="Optional SSH host (e.g. 'dell') to score remotely.")
     parser.add_argument("--out_json", type=Path, default=None, help="Save structured JSON output to path.")
     parser.add_argument("--json_only", action="store_true", help="Print only structured JSON to stdout.")
@@ -506,8 +506,8 @@ def main() -> None:
             "-o",
             "BatchMode=yes",
             args.remote,
-            "/home/cedricjoel2/virality-s1/.venv/bin/python",
-            "/home/cedricjoel2/virality-s1/scripts/ab_score.py",
+            "/home/cedricjoel2/tinyvir/.venv/bin/python",
+            "/home/cedricjoel2/tinyvir/scripts/ab_score.py",
             "--stdin",
             "--json_only",
             "--model",

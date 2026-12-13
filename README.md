@@ -1,6 +1,9 @@
-# Phase-1 System-1 Viral Script A/B Scorer
+# TinyVir (`TinyVir-Sc-v1.0.0` / `TinyVir-MM-v1.0.0`)
 
-Fast, confounder-controlled **System 1** short-form script ranking, calibration, and safety-hardened A/B evaluation engine trained on spoken-script engagement rates (comments, shares, saves, likes, and reach) without creator, metadata, or video-file inputs.
+Fast, confounder-controlled **System 1** short-form virality ranking, calibration, and safety-hardened A/B evaluation engine trained on spoken-script engagement rates (comments, shares, saves, likes, and reach) without creator, metadata, or video-file inputs.
+
+- **`TinyVir-Sc-v1.0.0`** — Script-only System-1 multi-head ensemble (Phase 1, shipped below).
+- **`TinyVir-MM-v1.0.0`** — Multimodal video + audio + editing + script ranker (Phase 2, Colab TPU notebook ready in `notebooks/01_colab_tpu_gemma4_e2b_phase1.ipynb`).
 
 ## Key Results (With 95% Cluster-Bootstrapped CIs)
 
@@ -37,7 +40,7 @@ Confidence intervals use **1,000-replicate cluster resampling** (creator cluster
 ## Repository Layout
 
 ```text
-virality-s1/
+tinyvir/
 ├── src/
 │   ├── common.py                           # Head names, composite weights, Bradley-Terry + SmoothL1 loss, metrics
 │   ├── features.py                         # 37 text features + canonicalize_script_text + 33 hardened features
