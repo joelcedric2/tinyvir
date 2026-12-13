@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+.hf_cache/
+data/
+models/
+runs/
+*.pt
+*.pth
+*.gguf
+*.npy
+*token*.json
+*client_secret*.json
