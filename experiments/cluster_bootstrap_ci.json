@@ -2005,6 +2005,138 @@
       "cluster_unit": "tiktok_creator"
     },
     {
+      "benchmark": "frontier_300",
+      "metric": "pairwise_acc",
+      "model": "decision_pplx_decider_v1_3_27b",
+      "point_estimate": 0.573333,
+      "ci_95_low": 0.452244,
+      "ci_95_high": 0.677904,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "pw_same_topic",
+      "model": "decision_pplx_decider_v1_3_27b",
+      "point_estimate": 0.586667,
+      "ci_95_low": 0.424557,
+      "ci_95_high": 0.718974,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "pw_cross_topic",
+      "model": "decision_pplx_decider_v1_3_27b",
+      "point_estimate": 0.56,
+      "ci_95_low": 0.39714,
+      "ci_95_high": 0.704798,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "brier",
+      "model": "decision_pplx_decider_v1_3_27b",
+      "point_estimate": 0.304421,
+      "ci_95_low": 0.233774,
+      "ci_95_high": 0.390878,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "ece",
+      "model": "decision_pplx_decider_v1_3_27b",
+      "point_estimate": 0.215469,
+      "ci_95_low": 0.156847,
+      "ci_95_high": 0.366014,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300_paired_diff",
+      "metric": "acc_diff_s1_minus_rm",
+      "model": "ensemble_minus_decision_pplx_decider_v1_3_27b",
+      "point_estimate": 0.16,
+      "ci_95_low": 0.014805,
+      "ci_95_high": 0.321433,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "pairwise_acc",
+      "model": "decision_pplx_decider_flash_v1_3_4b",
+      "point_estimate": 0.6,
+      "ci_95_low": 0.494068,
+      "ci_95_high": 0.696859,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "pw_same_topic",
+      "model": "decision_pplx_decider_flash_v1_3_4b",
+      "point_estimate": 0.633333,
+      "ci_95_low": 0.496587,
+      "ci_95_high": 0.75922,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "pw_cross_topic",
+      "model": "decision_pplx_decider_flash_v1_3_4b",
+      "point_estimate": 0.566667,
+      "ci_95_low": 0.413024,
+      "ci_95_high": 0.697512,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "brier",
+      "model": "decision_pplx_decider_flash_v1_3_4b",
+      "point_estimate": 0.300326,
+      "ci_95_low": 0.234288,
+      "ci_95_high": 0.378248,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "ece",
+      "model": "decision_pplx_decider_flash_v1_3_4b",
+      "point_estimate": 0.224457,
+      "ci_95_low": 0.162542,
+      "ci_95_high": 0.349962,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300_paired_diff",
+      "metric": "acc_diff_s1_minus_rm",
+      "model": "ensemble_minus_decision_pplx_decider_flash_v1_3_4b",
+      "point_estimate": 0.133333,
+      "ci_95_low": -0.012719,
+      "ci_95_high": 0.286686,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
       "benchmark": "frontier_150",
       "metric": "pairwise_acc",
       "model": "system2_local_tinyjev_4b_q4",
