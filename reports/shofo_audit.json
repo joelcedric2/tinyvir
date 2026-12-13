@@ -1,0 +1,270 @@
+{
+  "total_rows": 57960,
+  "non_empty_transcript": 13927,
+  "is_ad_false": 57960,
+  "valid_engagement_json": 57960,
+  "play_count_ge_500": 57709,
+  "duration_buckets_all": {
+    "<15s": 20494,
+    "15-30s": 15139,
+    "30-120s": 19933,
+    ">120s": 2394
+  },
+  "unique_non_empty_creators_all": 41133,
+  "null_or_empty_creators_all": 0,
+  "original_audio_language_counts": {
+    "null": 44020,
+    "en": 10280,
+    "es": 2104,
+    "fr": 352,
+    "id": 320,
+    "pt": 275,
+    "ur": 119,
+    "ko": 107,
+    "ru": 83,
+    "ar": 68,
+    "ja": 62,
+    "zh-Hans": 59,
+    "de": 33,
+    "bn": 17,
+    "kk": 16,
+    "it": 14,
+    "tr": 9,
+    "th": 6,
+    "nl": 5,
+    "pl": 3,
+    "vi": 3,
+    "cs": 2,
+    "zh-Hant": 2,
+    "ro": 1
+  },
+  "desc_language_top15": {
+    "en": 34813,
+    "un": 12228,
+    "es": 5110,
+    "fr": 1333,
+    "pt": 925,
+    "id": 836,
+    "hi": 400,
+    "tl": 220,
+    "ru": 182,
+    "it": 146,
+    "ko": 131,
+    "ms": 126,
+    "ar": 119,
+    "de": 116,
+    "tr": 109
+  },
+  "word_count_nonempty_transcript": {
+    "count": 13927,
+    "mean": 118.35,
+    "std": 168.63,
+    "quantiles": {
+      "0.0": 1.0,
+      "0.05": 8.0,
+      "0.1": 12.0,
+      "0.25": 24.0,
+      "0.5": 61.0,
+      "0.75": 152.0,
+      "0.9": 273.0,
+      "0.95": 413.0,
+      "0.99": 785.0,
+      "1.0": 4095.0
+    }
+  },
+  "word_count_english_transcript": {
+    "count": 10272,
+    "mean": 108.45,
+    "std": 145.25,
+    "quantiles": {
+      "0.0": 1.0,
+      "0.05": 9.0,
+      "0.1": 13.0,
+      "0.25": 24.0,
+      "0.5": 59.5,
+      "0.75": 141.0,
+      "0.9": 247.0,
+      "0.95": 356.0,
+      "0.99": 670.289999999999,
+      "1.0": 2529.0
+    }
+  },
+  "phase_1_5_hf_check": {
+    "Shofo/shofo-talking-head-en": {
+      "id": "Shofo/shofo-talking-head-en",
+      "gated": "auto",
+      "private": false,
+      "downloads": 5894,
+      "likes": 4,
+      "size_tags": [
+        "language:en",
+        "size_categories:1K<n<10K"
+      ]
+    },
+    "mxmprhd/youtube-shorts-dataset": {
+      "id": "mxmprhd/youtube-shorts-dataset",
+      "gated": false,
+      "private": false,
+      "downloads": 307,
+      "likes": 2,
+      "size_tags": [
+        "language:en",
+        "size_categories:1K<n<10K"
+      ]
+    },
+    "TornadoLabs/youtube-shorts-dataset": {
+      "id": "TornadoLabs/youtube-shorts-dataset",
+      "gated": false,
+      "private": false,
+      "downloads": 359,
+      "likes": 0,
+      "size_tags": [
+        "size_categories:1K<n<10K"
+      ]
+    },
+    "datasocial/tiktok-5.6B-videos": {
+      "id": "datasocial/tiktok-5.6B-videos",
+      "gated": false,
+      "private": false,
+      "downloads": 16761,
+      "likes": 463,
+      "size_tags": [
+        "size_categories:1B<n<10B"
+      ]
+    },
+    "recommendation": "Shofo/shofo-talking-head-en (1K-10K EN talking-head videos) is auto-gated (requires HF login + terms acceptance). Among ungated corpora, mxmprhd/youtube-shorts-dataset (1,077 EN Shorts across 19 categories, metadata-only requiring yt-dlp) and TornadoLabs/youtube-shorts-dataset (48 hosted videos / 32 subtitle files) are small; for Phase 1.5 scaling without gating, combining Cedric's YouTube export + cross-niche YouTube Shorts benchmark or accepting Shofo/shofo-talking-head-en gating is recommended."
+  },
+  "usable_clean_scripts": {
+    "total_rows": 6412,
+    "unique_creators": 4588,
+    "in_target_30_120s": 4614,
+    "duration_buckets": {
+      "<15s": 194,
+      "15-30s": 1011,
+      "30-120s": 4614,
+      ">120s": 593
+    },
+    "p0_dataset_mean_rates": {
+      "comment": 0.001153247397713074,
+      "share": 0.007463489308511766,
+      "save": 0.011769211464246173,
+      "like": 0.1407654145468937
+    },
+    "splits": {
+      "train": {
+        "rows": 5130,
+        "unique_creators": 3693,
+        "in_target_30_120s": 3698,
+        "mean_y_composite": 0.499
+      },
+      "val": {
+        "rows": 641,
+        "unique_creators": 461,
+        "in_target_30_120s": 468,
+        "mean_y_composite": 0.5176
+      },
+      "test": {
+        "rows": 641,
+        "unique_creators": 434,
+        "in_target_30_120s": 448,
+        "mean_y_composite": 0.49
+      }
+    }
+  },
+  "pairs": {
+    "train": {
+      "total_pairs": 200000,
+      "pair_types": {
+        "same_topic": 117410,
+        "cross_topic": 81944,
+        "same_creator": 646
+      },
+      "mean_gap": 0.3097,
+      "mean_cosine_sim": 0.6448
+    },
+    "val": {
+      "total_pairs": 20000,
+      "pair_types": {
+        "same_topic": 11836,
+        "cross_topic": 8000,
+        "same_creator": 164
+      },
+      "mean_gap": 0.3121,
+      "mean_cosine_sim": 0.6203
+    },
+    "test": {
+      "total_pairs": 20000,
+      "pair_types": {
+        "same_topic": 11255,
+        "cross_topic": 8000,
+        "same_creator": 745
+      },
+      "mean_gap": 0.3234,
+      "mean_cosine_sim": 0.6234
+    }
+  },
+  "colab_shards": {
+    "created_by": "build_tiktok_dataset.py",
+    "strict_input_only_fields": [
+      "clean_transcript_a",
+      "clean_transcript_b",
+      "word_count_a",
+      "word_count_b",
+      "est_duration_sec_a",
+      "est_duration_sec_b"
+    ],
+    "target_heads": [
+      "y_comment",
+      "y_share",
+      "y_save",
+      "y_like",
+      "y_reach",
+      "y_composite"
+    ],
+    "composite_weights": {
+      "y_comment": 0.35,
+      "y_share": 0.25,
+      "y_save": 0.15,
+      "y_reach": 0.15,
+      "y_like": 0.1
+    },
+    "scripts_file": {
+      "file": "tiktok_scripts_colab.parquet",
+      "rows": 6412,
+      "size_mb": 2.93
+    },
+    "pair_shards": [
+      {
+        "file": "pairs_train_shard_00.parquet",
+        "split": "train",
+        "rows": 66667,
+        "size_mb": 61.58
+      },
+      {
+        "file": "pairs_train_shard_01.parquet",
+        "split": "train",
+        "rows": 66667,
+        "size_mb": 61.42
+      },
+      {
+        "file": "pairs_train_shard_02.parquet",
+        "split": "train",
+        "rows": 66666,
+        "size_mb": 61.4
+      },
+      {
+        "file": "pairs_val_shard_00.parquet",
+        "split": "val",
+        "rows": 20000,
+        "size_mb": 1.88
+      },
+      {
+        "file": "pairs_test_shard_00.parquet",
+        "split": "test",
+        "rows": 20000,
+        "size_mb": 1.9
+      }
+    ],
+    "total_size_mb": 191.11
+  }
+}

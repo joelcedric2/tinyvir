@@ -1,0 +1,7 @@
+system,tier,status,n_pairs,pairwise_acc,brier_score,ece_10bin,batch1_ms_per_eval,batch1_ms_per_pair,batch32_ms_per_eval,batch32_ms_per_pair,elec_usd_per_10k_evals_b32,cloud_t4_usd_per_10k_evals_b32,elec_usd_per_10k_pairs_b1,cloud_t4_usd_per_10k_pairs_b1
+system1_model_a_bge_mlp,System 1 (Measured GTX 1050 Ti),MEASURED,150,0.606667,0.223752,0.132959,24.945,49.89,27.34,54.68,0.000854,0.026581,0.00156,0.048504
+system1_model_b_transformer,System 1 (Measured GTX 1050 Ti),MEASURED,150,0.7,0.19193,0.03828,18.913,37.827,29.956,59.911,0.000936,0.029124,0.001182,0.036776
+system1_calibrated_ensemble,System 1 (Measured GTX 1050 Ti),MEASURED,150,0.72,0.183715,0.064941,31.006,62.012,55.413,110.825,0.001732,0.053874,0.001938,0.06029
+system2_local_tinyjev_4b_q4,System 2 (Measured Local 4B LLM Judge),MEASURED,150,0.493333,0.436417,0.4344,3236.22,6472.44,3236.22,6472.44,0.101132,3.146325,0.202264,6.29265
+reference_gemini_2_5_flash_est,System 2 Reference API Estimate (Not Queried),reference_api_estimate,,,,,750.0,1500.0,750.0,1500.0,0.9,0.9,1.8,1.8
+reference_gemini_2_5_pro_est,System 2 Reference API Estimate (Not Queried),reference_api_estimate,,,,,2000.0,4000.0,2000.0,4000.0,11.25,11.25,22.5,22.5

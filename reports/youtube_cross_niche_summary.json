@@ -1,0 +1,28 @@
+{
+  "created_at": "2026-12-12",
+  "total_shorts": 211,
+  "unique_channels": 181,
+  "niche_counts": {
+    "comedy": 28,
+    "true_crime": 24,
+    "finance": 20,
+    "career": 17,
+    "science": 14,
+    "history": 13,
+    "tech": 12,
+    "philosophy": 12,
+    "sports": 10,
+    "psychology": 10,
+    "relationships": 10,
+    "storytime": 10,
+    "survival": 9,
+    "explainer": 9,
+    "cooking": 8,
+    "fitness": 5
+  },
+  "quota_units_used": 1294,
+  "search_calls_used": 10,
+  "views_median": 808187.0,
+  "outlier_x_median": 9.387406347829145,
+  "word_count_median": 189.0
+}

@@ -1,0 +1,283 @@
+{
+  "sample_count": 30,
+  "samples_all_57960": 15,
+  "samples_filtered_6412": 15,
+  "sample_stats": {
+    "all_mean_video_mb": 7.198,
+    "filtered_mean_video_mb": 7.756,
+    "all_bytes_per_sec": 160648.9,
+    "filtered_bytes_per_sec": 125113.3,
+    "pooled_bytes_per_sec": 140022.8
+  },
+  "total_duration_hours": {
+    "all_57960": 597.82,
+    "filtered_6412": 115.75
+  },
+  "exact_and_estimated_bytes": {
+    "est_raw_mp4_all_57960_bytes": 345741079815,
+    "est_raw_mp4_all_57960_gb": 322.0,
+    "est_raw_mp4_all_57960_by_mean_gb": 407.43,
+    "est_raw_mp4_filtered_6412_bytes": 52136583596,
+    "est_raw_mp4_filtered_6412_gb": 48.56,
+    "est_raw_mp4_filtered_6412_by_mean_gb": 48.56,
+    "shofo_metadata_parquet_bytes": 291956056,
+    "shofo_metadata_parquet_mb": 278.43,
+    "tiktok_scripts_parquet_bytes": 3713183,
+    "tiktok_scripts_parquet_mb": 3.54,
+    "bge_small_embeddings_npy_bytes": 9848960,
+    "bge_small_embeddings_npy_mb": 9.39,
+    "colab_shards_total_bytes": 200405661,
+    "colab_shards_total_mb": 191.12
+  },
+  "compression_ratios": {
+    "raw_mp4_all_vs_shofo_metadata": 1184.22,
+    "raw_mp4_all_vs_tiktok_scripts": 93111.78,
+    "raw_mp4_filtered_vs_tiktok_scripts": 14040.94,
+    "raw_mp4_filtered_vs_bge_embeddings": 5293.61,
+    "raw_mp4_filtered_vs_colab_shards": 260.16,
+    "raw_mp4_all_vs_colab_shards": 1725.21,
+    "shofo_metadata_vs_tiktok_scripts": 78.63
+  },
+  "sampled_headers": [
+    {
+      "subset": "all_57960",
+      "video_id": 7324019564059036960,
+      "file_name": "videos/60/7324019564059036960.mp4",
+      "duration_sec": 60.734,
+      "content_length_bytes": 9795350,
+      "bytes_per_sec": 161282.81
+    },
+    {
+      "subset": "all_57960",
+      "video_id": 7042761021446049030,
+      "file_name": "videos/30/7042761021446049030.mp4",
+      "duration_sec": 32.784,
+      "content_length_bytes": 5112538,
+      "bytes_per_sec": 155946.13
+    },
+    {
+      "subset": "all_57960",
+      "video_id": 7335058288251358470,
+      "file_name": "videos/70/7335058288251358470.mp4",
+      "duration_sec": 6.9,
+      "content_length_bytes": 1114628,
+      "bytes_per_sec": 161540.29
+    },
+    {
+      "subset": "all_57960",
+      "video_id": 7469416528295890184,
+      "file_name": "videos/84/7469416528295890184.mp4",
+      "duration_sec": 131.133,
+      "content_length_bytes": 10440020,
+      "bytes_per_sec": 79613.98
+    },
+    {
+      "subset": "all_57960",
+      "video_id": 7249165624381885702,
+      "file_name": "videos/02/7249165624381885702.mp4",
+      "duration_sec": 15.046,
+      "content_length_bytes": 1528954,
+      "bytes_per_sec": 101618.64
+    },
+    {
+      "subset": "all_57960",
+      "video_id": 7000809765899078918,
+      "file_name": "videos/18/7000809765899078918.mp4",
+      "duration_sec": 22.033,
+      "content_length_bytes": 2120058,
+      "bytes_per_sec": 96221.94
+    },
+    {
+      "subset": "all_57960",
+      "video_id": 7427155438803635461,
+      "file_name": "videos/61/7427155438803635461.mp4",
+      "duration_sec": 8.801,
+      "content_length_bytes": 1012921,
+      "bytes_per_sec": 115091.58
+    },
+    {
+      "subset": "all_57960",
+      "video_id": 7207469612181605638,
+      "file_name": "videos/38/7207469612181605638.mp4",
+      "duration_sec": 87.567,
+      "content_length_bytes": 15803638,
+      "bytes_per_sec": 180474.81
+    },
+    {
+      "subset": "all_57960",
+      "video_id": 7286746777632378144,
+      "file_name": "videos/44/7286746777632378144.mp4",
+      "duration_sec": 7.129,
+      "content_length_bytes": 375245,
+      "bytes_per_sec": 52636.41
+    },
+    {
+      "subset": "all_57960",
+      "video_id": 7431682061582290219,
+      "file_name": "videos/19/7431682061582290219.mp4",
+      "duration_sec": 124.834,
+      "content_length_bytes": 25248234,
+      "bytes_per_sec": 202254.47
+    },
+    {
+      "subset": "all_57960",
+      "video_id": 7111090751064329478,
+      "file_name": "videos/78/7111090751064329478.mp4",
+      "duration_sec": 51.269,
+      "content_length_bytes": 6938298,
+      "bytes_per_sec": 135331.25
+    },
+    {
+      "subset": "all_57960",
+      "video_id": 7327494905826217234,
+      "file_name": "videos/34/7327494905826217234.mp4",
+      "duration_sec": 31.232,
+      "content_length_bytes": 13416818,
+      "bytes_per_sec": 429585.62
+    },
+    {
+      "subset": "all_57960",
+      "video_id": 7373391638560771358,
+      "file_name": "videos/58/7373391638560771358.mp4",
+      "duration_sec": 63.367,
+      "content_length_bytes": 12558624,
+      "bytes_per_sec": 198188.71
+    },
+    {
+      "subset": "all_57960",
+      "video_id": 7272042512708046122,
+      "file_name": "videos/22/7272042512708046122.mp4",
+      "duration_sec": 47.867,
+      "content_length_bytes": 5618278,
+      "bytes_per_sec": 117372.68
+    },
+    {
+      "subset": "all_57960",
+      "video_id": 7303980660744686881,
+      "file_name": "videos/81/7303980660744686881.mp4",
+      "duration_sec": 14.067,
+      "content_length_bytes": 2135811,
+      "bytes_per_sec": 151831.31
+    },
+    {
+      "subset": "filtered_6412",
+      "video_id": 7464724384612125994,
+      "file_name": "videos/94/7464724384612125994.mp4",
+      "duration_sec": 27.3,
+      "content_length_bytes": 3768836,
+      "bytes_per_sec": 138052.6
+    },
+    {
+      "subset": "filtered_6412",
+      "video_id": 7559540346812763406,
+      "file_name": "videos/06/7559540346812763406.mp4",
+      "duration_sec": 60.367,
+      "content_length_bytes": 8510138,
+      "bytes_per_sec": 140973.35
+    },
+    {
+      "subset": "filtered_6412",
+      "video_id": 6988204759392079109,
+      "file_name": "videos/09/6988204759392079109.mp4",
+      "duration_sec": 25.447,
+      "content_length_bytes": 1301542,
+      "bytes_per_sec": 51147.17
+    },
+    {
+      "subset": "filtered_6412",
+      "video_id": 7480189846921841966,
+      "file_name": "videos/66/7480189846921841966.mp4",
+      "duration_sec": 26.467,
+      "content_length_bytes": 2949661,
+      "bytes_per_sec": 111446.75
+    },
+    {
+      "subset": "filtered_6412",
+      "video_id": 7246913091529739566,
+      "file_name": "videos/66/7246913091529739566.mp4",
+      "duration_sec": 35.415,
+      "content_length_bytes": 2016834,
+      "bytes_per_sec": 56948.58
+    },
+    {
+      "subset": "filtered_6412",
+      "video_id": 7388814173062597934,
+      "file_name": "videos/34/7388814173062597934.mp4",
+      "duration_sec": 62.567,
+      "content_length_bytes": 7018253,
+      "bytes_per_sec": 112171.8
+    },
+    {
+      "subset": "filtered_6412",
+      "video_id": 7375349274885819680,
+      "file_name": "videos/80/7375349274885819680.mp4",
+      "duration_sec": 84.334,
+      "content_length_bytes": 7166512,
+      "bytes_per_sec": 84977.73
+    },
+    {
+      "subset": "filtered_6412",
+      "video_id": 7338904169245330730,
+      "file_name": "videos/30/7338904169245330730.mp4",
+      "duration_sec": 62.6,
+      "content_length_bytes": 14079142,
+      "bytes_per_sec": 224906.42
+    },
+    {
+      "subset": "filtered_6412",
+      "video_id": 7388062462991551749,
+      "file_name": "videos/49/7388062462991551749.mp4",
+      "duration_sec": 144.884,
+      "content_length_bytes": 8225424,
+      "bytes_per_sec": 56772.48
+    },
+    {
+      "subset": "filtered_6412",
+      "video_id": 7564116160598396191,
+      "file_name": "videos/91/7564116160598396191.mp4",
+      "duration_sec": 61.567,
+      "content_length_bytes": 18011903,
+      "bytes_per_sec": 292557.75
+    },
+    {
+      "subset": "filtered_6412",
+      "video_id": 7498433170262478126,
+      "file_name": "videos/26/7498433170262478126.mp4",
+      "duration_sec": 120.734,
+      "content_length_bytes": 16434973,
+      "bytes_per_sec": 136125.47
+    },
+    {
+      "subset": "filtered_6412",
+      "video_id": 7582741488501673247,
+      "file_name": "videos/47/7582741488501673247.mp4",
+      "duration_sec": 71.0,
+      "content_length_bytes": 6614788,
+      "bytes_per_sec": 93166.03
+    },
+    {
+      "subset": "filtered_6412",
+      "video_id": 7357088471422373153,
+      "file_name": "videos/53/7357088471422373153.mp4",
+      "duration_sec": 67.267,
+      "content_length_bytes": 8081790,
+      "bytes_per_sec": 120144.94
+    },
+    {
+      "subset": "filtered_6412",
+      "video_id": 7254135750428577066,
+      "file_name": "videos/66/7254135750428577066.mp4",
+      "duration_sec": 64.897,
+      "content_length_bytes": 5428222,
+      "bytes_per_sec": 83643.65
+    },
+    {
+      "subset": "filtered_6412",
+      "video_id": 7399091400085687594,
+      "file_name": "videos/94/7399091400085687594.mp4",
+      "duration_sec": 60.139,
+      "content_length_bytes": 12375613,
+      "bytes_per_sec": 205783.48
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "model_name": "distilroberta-base",
+  "peak_vram_gb": 1.6751,
+  "elapsed_sec": 4775.96,
+  "val": {
+    "pairwise_overall": 0.6925,
+    "n_pairs_valid": 20000,
+    "pairwise_same_topic": 0.6906894221020615,
+    "n_same_topic": 11836,
+    "pairwise_cross_topic": 0.6975,
+    "n_cross_topic": 8000,
+    "pairwise_same_creator": 0.5792682926829268,
+    "n_same_creator": 164,
+    "spearman_comment": 0.34929100084564135,
+    "spearman_share": 0.39422831586160645,
+    "spearman_save": 0.4562466283698078,
+    "spearman_like": 0.43136864493271326,
+    "spearman_reach": 0.37063761171942206,
+    "spearman_composite": 0.4060038254333912
+  },
+  "test": {
+    "pairwise_overall": 0.67545,
+    "n_pairs_valid": 20000,
+    "pairwise_same_topic": 0.6691248334073745,
+    "n_same_topic": 11255,
+    "pairwise_cross_topic": 0.688375,
+    "n_cross_topic": 8000,
+    "pairwise_same_creator": 0.6322147651006711,
+    "n_same_creator": 745,
+    "spearman_comment": 0.32876984705556456,
+    "spearman_share": 0.39664490902065996,
+    "spearman_save": 0.39749137044921057,
+    "spearman_like": 0.36713799626751437,
+    "spearman_reach": 0.4401022150699113,
+    "spearman_composite": 0.412064239578929
+  }
+}

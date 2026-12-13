@@ -1,0 +1,74 @@
+{
+  "model_mode": "ensemble",
+  "models_loaded": [
+    "bge_mlp",
+    "lgbm_reg",
+    "transformer"
+  ],
+  "head_blend_weights": {
+    "lgbm_reg": 0.6106,
+    "bge_mlp": 0.0495,
+    "transformer": 0.34
+  },
+  "composite_weights": {
+    "comment": 0.35,
+    "share": 0.25,
+    "save": 0.15,
+    "reach": 0.15,
+    "like": 0.1
+  },
+  "n_scripts": 3,
+  "rankings": [
+    {
+      "id": "draft_1",
+      "word_count": 57,
+      "est_duration_sec": 21.9,
+      "hook_word_count": 18,
+      "composite": 0.5885,
+      "heads": {
+        "comment": 0.6468,
+        "share": 0.6499,
+        "save": 0.653,
+        "like": 0.2758,
+        "reach": 0.4448
+      },
+      "hook_preview": "Stop paying $20 a month for AI tools when your Mac already runs this locally in 30 seconds...",
+      "lgbm_ranker_norm": 0.6731,
+      "rank": 1
+    },
+    {
+      "id": "draft_2",
+      "word_count": 31,
+      "est_duration_sec": 11.9,
+      "hook_word_count": 31,
+      "composite": 0.5819,
+      "heads": {
+        "comment": 0.6845,
+        "share": 0.6103,
+        "save": 0.42,
+        "like": 0.4969,
+        "reach": 0.5746
+      },
+      "hook_preview": "Today I went to the grocery store and bought some apples and bread and then I came home an...",
+      "lgbm_ranker_norm": 0.477,
+      "rank": 2
+    },
+    {
+      "id": "draft_3",
+      "word_count": 51,
+      "est_duration_sec": 19.6,
+      "hook_word_count": 10,
+      "composite": 0.4896,
+      "heads": {
+        "comment": 0.5383,
+        "share": 0.5256,
+        "save": 0.549,
+        "like": 0.4122,
+        "reach": 0.478
+      },
+      "hook_preview": "Why do 90% of smart engineers fail their first startup? Not because the code was bad, but ...",
+      "lgbm_ranker_norm": 0.1961,
+      "rank": 3
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+prediction_id,frozen_at_utc,status,channel,batch_id,title,script_sha256,word_count,est_duration_sec,pred_comment,pred_share,pred_save,pred_like,pred_reach,pred_composite,calibrated_win_prob_vs_median,video_id,outcome_logged_at_utc,actual_views,actual_avg_view_pct,actual_comments,actual_likes,actual_comment_rate,actual_like_rate,actual_outlier_x
