@@ -1,6 +1,39 @@
 {
   "bootstrap_replicates": 1000,
   "seed": 42,
+  "within_creator_concentration": {
+    "n_pairs": 2249,
+    "n_creators": 61,
+    "top_creators": [
+      {
+        "creator": "espn",
+        "n_pairs": 1934,
+        "share_pct": 85.99
+      },
+      {
+        "creator": "shadyhoopcuts",
+        "n_pairs": 152,
+        "share_pct": 6.76
+      },
+      {
+        "creator": "aliviadonai",
+        "n_pairs": 48,
+        "share_pct": 2.13
+      },
+      {
+        "creator": "dermdoctor",
+        "n_pairs": 12,
+        "share_pct": 0.53
+      },
+      {
+        "creator": "cbssports",
+        "n_pairs": 9,
+        "share_pct": 0.4
+      }
+    ],
+    "top_3_share_pct": 94.89,
+    "note": "Creator 'espn' alone contributes 1934/2249 (86.0%) pairs and top-3 creators contribute 94.9%, which pulls pair-weighted creator-bootstrap lower bounds down whenever espn is omitted or down-weighted in a resample; pw_within_creator_macro_by_creator weights all 61 creators equally (1/61)."
+  },
   "rows": [
     {
       "benchmark": "split1_creator_disjoint_test",
@@ -818,6 +851,17 @@
     },
     {
       "benchmark": "split1_within_creator",
+      "metric": "pw_within_creator_macro_by_creator",
+      "model": "baseline_wordcount_only",
+      "point_estimate": 0.486169,
+      "ci_95_low": 0.369308,
+      "ci_95_high": 0.595003,
+      "n_pairs_or_rows": 2249,
+      "n_clusters": 61,
+      "cluster_unit": "tiktok_creator_equal_weight"
+    },
+    {
+      "benchmark": "split1_within_creator",
       "metric": "pw_within_creator_all",
       "model": "baseline_naive_raw_views_lgbm",
       "point_estimate": 0.481547,
@@ -837,6 +881,17 @@
       "n_pairs_or_rows": 1982,
       "n_clusters": 61,
       "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "split1_within_creator",
+      "metric": "pw_within_creator_macro_by_creator",
+      "model": "baseline_naive_raw_views_lgbm",
+      "point_estimate": 0.557004,
+      "ci_95_low": 0.450034,
+      "ci_95_high": 0.665025,
+      "n_pairs_or_rows": 2249,
+      "n_clusters": 61,
+      "cluster_unit": "tiktok_creator_equal_weight"
     },
     {
       "benchmark": "split1_within_creator",
@@ -862,6 +917,17 @@
     },
     {
       "benchmark": "split1_within_creator",
+      "metric": "pw_within_creator_macro_by_creator",
+      "model": "model_rate_normalized_lgbm",
+      "point_estimate": 0.699793,
+      "ci_95_low": 0.596945,
+      "ci_95_high": 0.802867,
+      "n_pairs_or_rows": 2249,
+      "n_clusters": 61,
+      "cluster_unit": "tiktok_creator_equal_weight"
+    },
+    {
+      "benchmark": "split1_within_creator",
       "metric": "pw_within_creator_all",
       "model": "model_pairwise_mlp",
       "point_estimate": 0.610494,
@@ -881,6 +947,17 @@
       "n_pairs_or_rows": 1982,
       "n_clusters": 61,
       "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "split1_within_creator",
+      "metric": "pw_within_creator_macro_by_creator",
+      "model": "model_pairwise_mlp",
+      "point_estimate": 0.629208,
+      "ci_95_low": 0.515494,
+      "ci_95_high": 0.746052,
+      "n_pairs_or_rows": 2249,
+      "n_clusters": 61,
+      "cluster_unit": "tiktok_creator_equal_weight"
     },
     {
       "benchmark": "split1_within_creator",
@@ -906,6 +983,17 @@
     },
     {
       "benchmark": "split1_within_creator",
+      "metric": "pw_within_creator_macro_by_creator",
+      "model": "model_pairwise_transformer",
+      "point_estimate": 0.61474,
+      "ci_95_low": 0.502878,
+      "ci_95_high": 0.725972,
+      "n_pairs_or_rows": 2249,
+      "n_clusters": 61,
+      "cluster_unit": "tiktok_creator_equal_weight"
+    },
+    {
+      "benchmark": "split1_within_creator",
       "metric": "pw_within_creator_all",
       "model": "model_calibrated_ensemble",
       "point_estimate": 0.63317,
@@ -925,6 +1013,17 @@
       "n_pairs_or_rows": 1982,
       "n_clusters": 61,
       "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "split1_within_creator",
+      "metric": "pw_within_creator_macro_by_creator",
+      "model": "model_calibrated_ensemble",
+      "point_estimate": 0.6467,
+      "ci_95_low": 0.535494,
+      "ci_95_high": 0.757167,
+      "n_pairs_or_rows": 2249,
+      "n_clusters": 61,
+      "cluster_unit": "tiktok_creator_equal_weight"
     },
     {
       "benchmark": "split1_within_creator",
@@ -950,6 +1049,17 @@
     },
     {
       "benchmark": "split1_within_creator",
+      "metric": "pw_within_creator_macro_by_creator",
+      "model": "fix_a_strip_and_canonicalize",
+      "point_estimate": 0.668923,
+      "ci_95_low": 0.562294,
+      "ci_95_high": 0.770483,
+      "n_pairs_or_rows": 2249,
+      "n_clusters": 61,
+      "cluster_unit": "tiktok_creator_equal_weight"
+    },
+    {
+      "benchmark": "split1_within_creator",
       "metric": "pw_within_creator_all",
       "model": "fix_b_heavy_adversarial",
       "point_estimate": 0.612717,
@@ -972,6 +1082,17 @@
     },
     {
       "benchmark": "split1_within_creator",
+      "metric": "pw_within_creator_macro_by_creator",
+      "model": "fix_b_heavy_adversarial",
+      "point_estimate": 0.656693,
+      "ci_95_low": 0.541825,
+      "ci_95_high": 0.762791,
+      "n_pairs_or_rows": 2249,
+      "n_clusters": 61,
+      "cluster_unit": "tiktok_creator_equal_weight"
+    },
+    {
+      "benchmark": "split1_within_creator",
       "metric": "pw_within_creator_all",
       "model": "fix_c_pareto_hardened",
       "point_estimate": 0.645176,
@@ -991,6 +1112,17 @@
       "n_pairs_or_rows": 1982,
       "n_clusters": 61,
       "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "split1_within_creator",
+      "metric": "pw_within_creator_macro_by_creator",
+      "model": "fix_c_pareto_hardened",
+      "point_estimate": 0.679198,
+      "ci_95_low": 0.572271,
+      "ci_95_high": 0.785568,
+      "n_pairs_or_rows": 2249,
+      "n_clusters": 61,
+      "cluster_unit": "tiktok_creator_equal_weight"
     },
     {
       "benchmark": "split2_temporal_forward_test",
@@ -1670,6 +1802,204 @@
       "point_estimate": 0.17,
       "ci_95_low": 0.017427,
       "ci_95_high": 0.342632,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "pairwise_acc",
+      "model": "decision_skywork_reward_v2_qwen3_0_6b",
+      "point_estimate": 0.406667,
+      "ci_95_low": 0.304327,
+      "ci_95_high": 0.523493,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "pw_same_topic",
+      "model": "decision_skywork_reward_v2_qwen3_0_6b",
+      "point_estimate": 0.426667,
+      "ci_95_low": 0.280699,
+      "ci_95_high": 0.572595,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "pw_cross_topic",
+      "model": "decision_skywork_reward_v2_qwen3_0_6b",
+      "point_estimate": 0.386667,
+      "ci_95_low": 0.240592,
+      "ci_95_high": 0.569357,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "brier",
+      "model": "decision_skywork_reward_v2_qwen3_0_6b",
+      "point_estimate": 0.460279,
+      "ci_95_low": 0.376916,
+      "ci_95_high": 0.545479,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "ece",
+      "model": "decision_skywork_reward_v2_qwen3_0_6b",
+      "point_estimate": 0.428979,
+      "ci_95_low": 0.335834,
+      "ci_95_high": 0.553419,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300_paired_diff",
+      "metric": "acc_diff_s1_minus_rm",
+      "model": "ensemble_minus_decision_skywork_reward_v2_qwen3_0_6b",
+      "point_estimate": 0.326667,
+      "ci_95_low": 0.17676,
+      "ci_95_high": 0.456523,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "pairwise_acc",
+      "model": "decision_skywork_reward_v2_llama32_1b",
+      "point_estimate": 0.38,
+      "ci_95_low": 0.285073,
+      "ci_95_high": 0.481379,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "pw_same_topic",
+      "model": "decision_skywork_reward_v2_llama32_1b",
+      "point_estimate": 0.4,
+      "ci_95_low": 0.267774,
+      "ci_95_high": 0.551768,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "pw_cross_topic",
+      "model": "decision_skywork_reward_v2_llama32_1b",
+      "point_estimate": 0.36,
+      "ci_95_low": 0.228994,
+      "ci_95_high": 0.489243,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "brier",
+      "model": "decision_skywork_reward_v2_llama32_1b",
+      "point_estimate": 0.517911,
+      "ci_95_low": 0.437727,
+      "ci_95_high": 0.605505,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "ece",
+      "model": "decision_skywork_reward_v2_llama32_1b",
+      "point_estimate": 0.512515,
+      "ci_95_low": 0.428691,
+      "ci_95_high": 0.628245,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300_paired_diff",
+      "metric": "acc_diff_s1_minus_rm",
+      "model": "ensemble_minus_decision_skywork_reward_v2_llama32_1b",
+      "point_estimate": 0.353333,
+      "ci_95_low": 0.211419,
+      "ci_95_high": 0.478308,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "pairwise_acc",
+      "model": "decision_skywork_reward_v2_qwen3_4b",
+      "point_estimate": 0.45,
+      "ci_95_low": 0.349199,
+      "ci_95_high": 0.556664,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "pw_same_topic",
+      "model": "decision_skywork_reward_v2_qwen3_4b",
+      "point_estimate": 0.473333,
+      "ci_95_low": 0.334746,
+      "ci_95_high": 0.633409,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "pw_cross_topic",
+      "model": "decision_skywork_reward_v2_qwen3_4b",
+      "point_estimate": 0.426667,
+      "ci_95_low": 0.284051,
+      "ci_95_high": 0.562118,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "brier",
+      "model": "decision_skywork_reward_v2_qwen3_4b",
+      "point_estimate": 0.482964,
+      "ci_95_low": 0.389975,
+      "ci_95_high": 0.581871,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300",
+      "metric": "ece",
+      "model": "decision_skywork_reward_v2_qwen3_4b",
+      "point_estimate": 0.462973,
+      "ci_95_low": 0.381989,
+      "ci_95_high": 0.587345,
+      "n_pairs_or_rows": 300,
+      "n_clusters": 262,
+      "cluster_unit": "tiktok_creator"
+    },
+    {
+      "benchmark": "frontier_300_paired_diff",
+      "metric": "acc_diff_s1_minus_rm",
+      "model": "ensemble_minus_decision_skywork_reward_v2_qwen3_4b",
+      "point_estimate": 0.283333,
+      "ci_95_low": 0.135565,
+      "ci_95_high": 0.414115,
       "n_pairs_or_rows": 300,
       "n_clusters": 262,
       "cluster_unit": "tiktok_creator"

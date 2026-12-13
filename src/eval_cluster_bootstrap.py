@@ -452,17 +452,41 @@ def main() -> None:
     pa_w, pb_w = map_pair_indices_to_positions(scripts_df, pairs_wc)
     vw = y_comp[pa_w] != y_comp[pb_w]
     pa_w, pb_w = pa_w[vw], pb_w[vw]
-    wc_creators = sorted(set(scripts_df.iloc[pa_w]["creator_group"].astype(str).tolist()))
+    wc_creator_names_a = scripts_df.iloc[pa_w]["creator_group"].astype(str).tolist()
+    wc_creator_names_b = scripts_df.iloc[pb_w]["creator_group"].astype(str).tolist()
+    assert wc_creator_names_a == wc_creator_names_b, "Expected strictly same-creator pairs in pairs_wc"
+    wc_creators = sorted(set(wc_creator_names_a))
     wc_cmap = {c: i for i, c in enumerate(wc_creators)}
-    cid_a_w = np.array([wc_cmap[str(c)] for c in scripts_df.iloc[pa_w]["creator_group"]], dtype=np.int64)
-    cid_b_w = np.array([wc_cmap[str(c)] for c in scripts_df.iloc[pb_w]["creator_group"]], dtype=np.int64)
+    cid_a_w = np.array([wc_cmap[c] for c in wc_creator_names_a], dtype=np.int64)
+    cid_b_w = np.array([wc_cmap[c] for c in wc_creator_names_b], dtype=np.int64)
     lbl_w = (y_comp[pa_w] > y_comp[pb_w]).astype(np.float64)
     wc_test_only = (scripts_df["split"].to_numpy()[pa_w] == "test")
+
+    # Quantify creator pair concentration (explains asymmetric pair-weighted CIs)
+    creator_counts = pd.Series(wc_creator_names_a).value_counts()
+    n_wc_total = int(len(pa_w))
+    n_wc_creators = int(len(wc_creators))
+    within_creator_concentration = {
+        "n_pairs": n_wc_total,
+        "n_creators": n_wc_creators,
+        "top_creators": [
+            {"creator": str(k), "n_pairs": int(v), "share_pct": round(100.0 * int(v) / n_wc_total, 2)}
+            for k, v in creator_counts.head(5).items()
+        ],
+        "top_3_share_pct": round(100.0 * int(creator_counts.head(3).sum()) / n_wc_total, 2),
+        "note": (
+            f"Creator '{creator_counts.index[0]}' alone contributes {int(creator_counts.iloc[0])}/{n_wc_total} "
+            f"({100.0 * int(creator_counts.iloc[0]) / n_wc_total:.1f}%) pairs and top-3 creators contribute "
+            f"{100.0 * int(creator_counts.head(3).sum()) / n_wc_total:.1f}%, which pulls pair-weighted "
+            "creator-bootstrap lower bounds down whenever espn is omitted or down-weighted in a resample; "
+            "pw_within_creator_macro_by_creator weights all 61 creators equally (1/61)."
+        ),
+    }
 
     for m_name, comp in split1_models:
         corr_w = (comp[pa_w] > comp[pb_w]) == (lbl_w > 0.5)
         ci_w = cluster_bootstrap_pairs(
-            cid_a_w, cid_b_w, len(wc_creators), corr_w, subsets={"test_only": wc_test_only}, B=args.B, seed=args.seed
+            cid_a_w, cid_b_w, n_wc_creators, corr_w, subsets={"test_only": wc_test_only}, B=args.B, seed=args.seed
         )
         for mk, m_lbl in [("overall", "pw_within_creator_all"), ("test_only", "pw_within_creator_test_only")]:
             pt, lo, hi = ci_w[mk]
@@ -473,10 +497,34 @@ def main() -> None:
                 "point_estimate": pt,
                 "ci_95_low": lo,
                 "ci_95_high": hi,
-                "n_pairs_or_rows": int(np.sum(wc_test_only)) if mk == "test_only" else len(pa_w),
-                "n_clusters": len(wc_creators),
+                "n_pairs_or_rows": int(np.sum(wc_test_only)) if mk == "test_only" else n_wc_total,
+                "n_clusters": n_wc_creators,
                 "cluster_unit": "tiktok_creator",
             })
+
+        # Equal-weight creator-macro average across all 61 unseen creators
+        per_creator_acc = np.array(
+            [float(np.mean(corr_w[cid_a_w == c_idx])) for c_idx in range(n_wc_creators)],
+            dtype=np.float64,
+        )
+        pt_macro = float(np.mean(per_creator_acc))
+        rng_m = np.random.default_rng(args.seed + 17)
+        macro_boots = np.array(
+            [float(np.mean(per_creator_acc[rng_m.integers(0, n_wc_creators, size=n_wc_creators)])) for _ in range(args.B)],
+            dtype=np.float64,
+        )
+        lo_m, hi_m = np.percentile(macro_boots, [2.5, 97.5])
+        all_rows.append({
+            "benchmark": "split1_within_creator",
+            "metric": "pw_within_creator_macro_by_creator",
+            "model": m_name,
+            "point_estimate": round(pt_macro, 6),
+            "ci_95_low": round(float(lo_m), 6),
+            "ci_95_high": round(float(hi_m), 6),
+            "n_pairs_or_rows": n_wc_total,
+            "n_clusters": n_wc_creators,
+            "cluster_unit": "tiktok_creator_equal_weight",
+        })
 
     # =========================================================================
     # 3. Split 2: Temporal Forward + Creator-Disjoint (20K pairs, 611 creators)
@@ -642,6 +690,76 @@ def main() -> None:
                     "cluster_unit": "tiktok_creator",
                 })
 
+        # Open-weight decision / reward models (n=300) + paired diff vs System 1
+        f_pt = f300["pair_type"].to_numpy().astype(str)
+        for rm_id, recs in fdata.get("decision_model_pair_predictions", {}).items():
+            if not recs:
+                continue
+            idxs_rm = np.array([id_to_idx[r["frontier_pair_id"]] for r in recs], dtype=np.int64)
+            p_rm = np.array([r["p_a_gt_b"] for r in recs], dtype=np.float64)
+            l_rm = lbl_f[idxs_rm]
+            # Use strict score comparison for ties if margins exist; fallback to p_rm >= 0.5
+            if "r_a" in recs[0] and "r_b" in recs[0]:
+                r_a = np.array([r["r_a"] for r in recs], dtype=np.float64)
+                r_b = np.array([r["r_b"] for r in recs], dtype=np.float64)
+                corr_rm = (r_a > r_b) == (l_rm > 0.5)
+            else:
+                corr_rm = (p_rm >= 0.5) == (l_rm > 0.5)
+            rm_creators = sorted(set(f300.iloc[idxs_rm]["creator_a"].astype(str)) | set(f300.iloc[idxs_rm]["creator_b"].astype(str)))
+            rm_map = {c: i for i, c in enumerate(rm_creators)}
+            ca_r = np.array([rm_map[str(c)] for c in f300.iloc[idxs_rm]["creator_a"]], dtype=np.int64)
+            cb_r = np.array([rm_map[str(c)] for c in f300.iloc[idxs_rm]["creator_b"]], dtype=np.int64)
+            pt_sub = f_pt[idxs_rm]
+            ci_rm = cluster_bootstrap_pairs(
+                ca_r,
+                cb_r,
+                len(rm_creators),
+                corr_rm,
+                probs=p_rm,
+                labels=l_rm,
+                subsets={"same_topic": pt_sub == "same_topic", "cross_topic": pt_sub == "cross_topic"},
+                B=args.B,
+                seed=args.seed,
+            )
+            for mk, (pt, lo, hi) in ci_rm.items():
+                metric_name = "pairwise_acc" if mk == "overall" else (f"pw_{mk}" if mk in ("same_topic", "cross_topic") else mk)
+                all_rows.append({
+                    "benchmark": f"frontier_{len(recs)}",
+                    "metric": metric_name,
+                    "model": rm_id,
+                    "point_estimate": pt,
+                    "ci_95_low": lo,
+                    "ci_95_high": hi,
+                    "n_pairs_or_rows": len(recs),
+                    "n_clusters": len(rm_creators),
+                    "cluster_unit": "tiktok_creator",
+                })
+            if len(ens_p300) == len(f300):
+                corr_s1_m = (ens_p300[idxs_rm] >= 0.5) == (l_rm > 0.5)
+                diff_vec = corr_s1_m.astype(np.float64) - corr_rm.astype(np.float64)
+                rng_d = np.random.default_rng(args.seed + 99)
+                same_c = ca_r == cb_r
+                pt_diff = float(np.mean(diff_vec))
+                b_diffs = []
+                for _ in range(args.B):
+                    w = np.bincount(rng_d.integers(0, len(rm_creators), size=len(rm_creators)), minlength=len(rm_creators)).astype(np.float64)
+                    pw = np.where(same_c, w[ca_r], w[ca_r] * w[cb_r])
+                    tw = float(np.sum(pw))
+                    if tw > 0:
+                        b_diffs.append(float(np.sum(pw * diff_vec) / tw))
+                lo_d, hi_d = np.percentile(np.asarray(b_diffs), [2.5, 97.5])
+                all_rows.append({
+                    "benchmark": f"frontier_{len(recs)}_paired_diff",
+                    "metric": "acc_diff_s1_minus_rm",
+                    "model": f"ensemble_minus_{rm_id}",
+                    "point_estimate": round(pt_diff, 6),
+                    "ci_95_low": round(float(lo_d), 6),
+                    "ci_95_high": round(float(hi_d), 6),
+                    "n_pairs_or_rows": len(recs),
+                    "n_clusters": len(rm_creators),
+                    "cluster_unit": "tiktok_creator",
+                })
+
         # TinyJev-4B (n=150) + paired diff
         tj_recs = fdata.get("s2_pair_predictions", [])
         if tj_recs:
@@ -697,6 +815,7 @@ def main() -> None:
         {
             "bootstrap_replicates": args.B,
             "seed": args.seed,
+            "within_creator_concentration": within_creator_concentration,
             "rows": all_rows,
         },
     )

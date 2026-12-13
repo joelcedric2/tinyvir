@@ -112,6 +112,8 @@ def build_notebook() -> nbformat.NotebookNode:
         new_code_cell(
             "fr = json.loads((EXP_DIR / 'frontier_system1_vs_system2.json').read_text())\n"
             "print(pd.DataFrame(fr['summary_rows'])[['system', 'n_pairs', 'status', 'pairwise_acc', 'brier_score', 'ece_10bin', 'batch1_ms_per_pair', 'batch32_ms_per_pair', 'elec_usd_per_10k_pairs_b1', 'elec_usd_per_10k_pairs_b32', 'paid_api_usd_per_10k_pairs']].to_string(index=False))\n"
+            "if fr.get('batch32_latency_note'):\n"
+            "    print('\\n[Batch=32 Note]', fr['batch32_latency_note'])\n"
             "print('\\n=== Frontier Comparisons (Apples-to-Apples Batch=1 & Batch=32) ===')\n"
             "print(json.dumps(fr['comparisons'], indent=2))"
         )
@@ -130,8 +132,11 @@ def build_notebook() -> nbformat.NotebookNode:
         new_code_cell(
             "ci = pd.read_csv(EXP_DIR / 'cluster_bootstrap_ci.csv')\n"
             "key_models = ['baseline_naive_raw_views_lgbm', 'model_pairwise_transformer', 'model_calibrated_ensemble', 'fix_a_strip_and_canonicalize', 'fix_b_heavy_adversarial', 'fix_c_pareto_hardened', 'in_domain_5fold_ridge_cv', 'system1_calibrated_ensemble', 'openrouter_nemotron-3-ultra-550b-a55b', 'openrouter_nemotron-3.5-super-vl', 'system2_local_tinyjev_4b_q4', 'ensemble_minus_openrouter_nemotron-3-ultra-550b-a55b', 'ensemble_minus_openrouter_nemotron-3.5-super-vl']\n"
-            "sub_ci = ci[ci['model'].isin(key_models)]\n"
-            "print(sub_ci[['benchmark', 'metric', 'model', 'point_estimate', 'ci_95_low', 'ci_95_high', 'n_pairs_or_rows', 'n_clusters', 'cluster_unit']].to_string(index=False))"
+            "sub_ci = ci[ci['model'].isin(key_models) | ci['model'].str.startswith('decision_skywork_') | ci['model'].str.startswith('ensemble_minus_decision_')]\n"
+            "print(sub_ci[['benchmark', 'metric', 'model', 'point_estimate', 'ci_95_low', 'ci_95_high', 'n_pairs_or_rows', 'n_clusters', 'cluster_unit']].to_string(index=False))\n"
+            "print('\\n=== Within-Creator Sensitivity: Pair-Weighted vs Creator-Macro (61 Unseen Creators) ===')\n"
+            "wc_ci = ci[(ci['benchmark'] == 'split1_within_creator') & ci['metric'].isin(['pw_within_creator_all', 'pw_within_creator_macro_by_creator'])]\n"
+            "print(wc_ci[['metric', 'model', 'point_estimate', 'ci_95_low', 'ci_95_high', 'cluster_unit']].to_string(index=False))"
         )
     )
 
