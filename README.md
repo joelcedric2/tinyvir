@@ -5,6 +5,16 @@ Fast, confounder-controlled **System 1** short-form virality ranking, calibratio
 - **`TinyVir-Sc-v1.0.0`** — Script-only System-1 multi-head ensemble (Phase 1, shipped below).
 - **`TinyVir-MM-v1.0.0`** — Multimodal video + audio + editing + script ranker (Phase 2, Colab TPU notebook ready in `notebooks/01_colab_tpu_gemma4_e2b_phase1.ipynb`).
 
+## Benchmark Visualizations (`TinyVir-Sc-v1.0.0` & `v1.1.0` vs. All Tested Models)
+
+Parameter counts reflect total active/loaded neural weights (`TinyVir-Sc-v1.0.0` / `v1.1.0`: `82.12M` `distilroberta-base` + `0.21M` head + `33.36M` `bge-small-en-v1.5` + `0.14M` MLP = **`115.83M`**, plus LightGBM GBDTs). Regenerate via `python src/plot_benchmarks.py`.
+
+![TinyVir-Sc vs All Tested Frontier Models & Reward Models](reports/figures/01_accuracy_vs_models.png)
+
+![Speed vs Accuracy Frontier & Calibration Quality](reports/figures/02_accuracy_vs_latency_and_calibration.png)
+
+![Local Electricity & Cloud/API Cost per 10K A/B Pairs](reports/figures/03_cost_and_electricity.png)
+
 ## Key Results (With 95% Cluster-Bootstrapped CIs)
 
 Confidence intervals use **1,000-replicate cluster resampling** (creator clusters for TikTok/Frontier; video/channel clusters for YouTube).
