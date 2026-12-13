@@ -1,21 +1,27 @@
 # Phase-1 System-1 Viral Script A/B Scorer
 
-Fast, confounder-controlled **System 1** short-form script ranking and calibration engine trained on spoken-script engagement rates (comments, shares, saves, likes, and reach) without creator, metadata, or video-file inputs.
+Fast, confounder-controlled **System 1** short-form script ranking, calibration, and safety-hardened A/B evaluation engine trained on spoken-script engagement rates (comments, shares, saves, likes, and reach) without creator, metadata, or video-file inputs.
 
-## Key Results (Measured)
+## Key Results (With 95% Cluster-Bootstrapped CIs)
 
-| Benchmark | Model | Pairwise Overall | Same Topic | Within Creator | Brier (Post-Temp) | ECE (10-Bin) | Spearman $\rho$ |
+Confidence intervals use **1,000-replicate cluster resampling** (creator clusters for TikTok/Frontier; video/channel clusters for YouTube).
+
+| Benchmark | Model | Pairwise Overall [95% CI] | Same Topic [95% CI] | Within Creator [95% CI] | Brier | ECE [95% CI] | Spearman $\rho$ [95% CI] |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Split 1: Creator-Disjoint Holdout** (`pairs_test`, 20K) | `baseline_random` | 0.5000 | 0.5000 | 0.5000 | 0.2500 | 0.0000 | 0.0000 |
-| **Split 1: Creator-Disjoint Holdout** | `baseline_naive_raw_views_lgbm` | 0.5612 | 0.5438 | 0.4815 | 0.2498 | 0.0603 | 0.1525 |
-| **Split 1: Creator-Disjoint Holdout** | `model_calibrated_ensemble` | **0.7032** | **0.6916** | **0.6332** *(0.6518 Transformer)* | **0.1939** | **0.0191** | **0.4683** |
-| **Split 2: Zero-Leakage Temporal Forward** (`pairs_temporal_test`, 20K) | `baseline_naive_raw_views_lgbm` | 0.4817 | 0.4822 | — | 0.2500 | 0.0185 | 0.0055 |
-| **Split 2: Zero-Leakage Temporal Forward** | `model_calibrated_ensemble` | **0.6791** | **0.6790** | — | **0.2051** | **0.0073** | **0.4090** |
-| **Frontier (150 Unseen Pairs)** | `system1_calibrated_ensemble` | **0.7200** | — | — | **0.1837** | 0.0649 | — |
-| **Frontier (150 Unseen Pairs)** | `system2_local_tinyjev_4b_q4` | 0.4933 | — | — | 0.4364 | 0.4344 | — |
+| **Split 1: Creator-Disjoint** (`20K`, `434` creators) | `baseline_naive_raw_views_lgbm` | 0.5612 [0.5115, 0.6026] | 0.5438 [0.4965, 0.5893] | 0.4815 [0.4000, 0.5473] | 0.2498 | 0.0603 | 0.1525 [0.0232, 0.2407] |
+| **Split 1: Creator-Disjoint** | `model_calibrated_ensemble` | **0.7032** [0.6645, 0.7390] | **0.6916** [0.6514, 0.7306] | 0.6332 *(0.6518 Trans.)* | **0.1939** | **0.0191** [0.0100, 0.0519] | **0.4683** [0.3966, 0.5284] |
+| **Split 1: Creator-Disjoint** | `fix_c_pareto_hardened` | 0.6906 [0.6492, 0.7277] | 0.6721 [0.6322, 0.7132] | **0.6452** [0.4868, 0.6833] | 0.2006 | 0.0381 [0.0128, 0.0746] | 0.4496 [0.3766, 0.5127] |
+| **Split 2: Temporal Forward** (`20K`, `611` creators) | `baseline_naive_raw_views_lgbm` | 0.4817 [0.4455, 0.5176] | 0.4822 [0.4422, 0.5246] | — | 0.2500 | 0.0185 | 0.0055 [-0.0704, 0.0831] |
+| **Split 2: Temporal Forward** | `model_calibrated_ensemble` | **0.6791** [0.6439, 0.7132] | **0.6790** [0.6404, 0.7131] | — | **0.2051** | **0.0073** [0.0097, 0.0385] | **0.4090** [0.3401, 0.4725] |
+| **Frontier (`300` pairs, `262` creators)** | `system1_calibrated_ensemble` | **0.7333** [0.6415, 0.8238] | — | — | **0.1753** | **0.0599** | — |
+| **Frontier (`300` pairs)** | `nemotron-3-ultra-550b` (OpenRouter) | 0.5300 [0.4162, 0.6471] | — | — | 0.3915 | 0.3840 | — |
+| **Frontier (`300` pairs)** | `nemotron-3.5-super-vl` (OpenRouter) | 0.5633 [0.4485, 0.6667] | — | — | 0.3411 | 0.3004 | — |
+| **Frontier (`150` pairs)** | `TinyJev-4B-Q4_K_M` (Local Vulkan) | 0.4933 [0.3624, 0.6389] | — | — | 0.4364 | 0.4344 | — |
 
-- **Speed & Cost Frontier (Dell GTX 1050 Ti):** System 1 ensemble runs at **62.01 ms/pair** (batch=1) — **104.4x faster** than local 4B LLM-as-a-judge (`6,472.4 ms/pair`), **$0.00194 / 10K pairs** electricity (**58.4x** cheaper), and **29.9x** cheaper than estimated Gemini 2.5 Flash API pricing on cloud T4 equivalent.
-- **External YouTube Transfer:** Zero-shot TikTok-to-YouTube engagement-rate signal transfers positively on 211 Cross-Niche Shorts (`comment_rate` $\rho = +0.2589$, `like_rate` $\rho = +0.2396$), while view-count `outlier_x` requires in-domain calibration (5-fold CV on Cedric's 89 scripted YouTube videos lifts within-channel pairwise accuracy from 48.0% zero-shot to **61.51%** / $\rho = +0.3386$).
+- **Frontier Gains (`n=300`):** System 1 outperforms `nemotron-3-ultra-550b` by **+20.33 pp** [**+5.40, +36.13**] and `nemotron-3.5-super-vl` by **+17.00 pp** [**+1.74, +34.26**] while running at **67.13 ms/pair** (batch=1) / **111.26 ms/pair** (batch=32): **229.9x / 165.0x faster** (batch=1) and **102.9x / 75.1x cheaper** than paid API cloud pricing (**3,200x / 2,335x** cheaper on local electricity).
+- **Apples-to-Apples Local Speed/Cost (`n=150` vs `TinyJev-4B`):** Batch=1 speedup **96.42x** matches Batch=1 electricity ratio **96.41x** (`$0.20226 / $0.00210`); Batch=32 speedup **58.17x** matches Batch=32 electricity ratio **58.17x** (`$0.20226 / $0.00348`).
+- **Goodhart Clickbait Fix (`experiments/goodhart_fix_ablation.csv`):** `fix_c_pareto_hardened` (canonicalized text + 33 features + 75/25 safety blend) cuts ALL-CAPS spam fooled rate from **85%** (original) and **65%** (held-out unseen spam) down to **0% / 0%**, raises filler-intro rejection from **65% to 95%**, and keeps clean test accuracy at **69.06%** (**-1.26 pp**).
+- **YouTube Transfer (`Splits 3 & 4`):** Zero-shot engagement rate transfers on 211 Cross-Niche Shorts (`comment_rate` $\rho = +0.2911$ [+0.1574, +0.4238], `like_rate` $\rho = +0.2396$ [+0.0879, +0.3734]); 5-fold CV Ridge on Cedric's 89 scripted YouTube videos hits **0.5794** [0.5106, 0.6471] within-channel pairwise accuracy ($\rho = +0.2769$ on `outlier_x`, $+0.3273$ on `views`; tuned CV **0.6151**).
 
 ## Repository Layout
 
@@ -23,7 +29,7 @@ Fast, confounder-controlled **System 1** short-form script ranking and calibrati
 virality-s1/
 ├── src/
 │   ├── common.py                           # Head names, composite weights, Bradley-Terry + SmoothL1 loss, metrics
-│   ├── features.py                         # 37 deterministic text-only structural/hook features
+│   ├── features.py                         # 37 text features + canonicalize_script_text + 33 hardened features
 │   ├── build_tiktok_dataset.py             # Filtered 6,412 EN scripts + 200K/20K/20K creator-disjoint pairs
 │   ├── build_temporal_and_ablation_splits.py # Strict forward-in-time + within-creator + sticker_text splits
 │   ├── export_my_youtube.py                # Cedric YouTube Data/Analytics + local script merge (89 scripted)
@@ -32,21 +38,27 @@ virality-s1/
 │   ├── train_neural_ranker.py              # Model B: FP32 distilroberta-base pairwise ranker + val ensemble fit
 │   ├── eval_confounder_and_calibration.py  # Suite 1: 7 models x 4 benchmarks + temporal zero-leak + calibration
 │   ├── eval_ablations_and_failures.py      # Suite 2: 13-row ablation + Top-20 failures + Goodhart stress test
-│   ├── eval_frontier_s1_vs_s2.py           # Suite 3: GTX 1050 Ti timing + TinyJev-4B frontier + blind kit
+│   ├── eval_frontier_s1_vs_s2.py           # Suite 3: Local TinyJev-4B frontier + 100-pair blind human kit
+│   ├── eval_openrouter_frontier.py         # Suite 3b: 300-pair OpenRouter Frontier System-2 + apples-to-apples cost
+│   ├── eval_goodhart_fix.py                # Goodhart before/after Pareto defense (fix_a, fix_b, fix_c)
+│   ├── eval_cluster_bootstrap.py           # 1,000-replicate creator/channel/video cluster-bootstrapped 95% CIs
 │   └── build_and_run_notebook.py           # Builds, executes, and nbformat-validates benchmark notebook
 ├── scripts/
-│   ├── ab_score.py                         # Score & rank 2-100 draft scripts locally or via `--remote dell`
+│   ├── ab_score.py                         # Score & A/B-rank 2-100 scripts (`--hardened` for Pareto v2)
 │   ├── prospective_log.py                  # Freeze SHA-256 script predictions pre-publish & log live outcomes
 │   └── human_blind_eval.py                 # Blind 100-pair Human vs System 1 evaluation CLI
 └── experiments/
     ├── 01_virality_benchmarks.ipynb        # Executed & validated summary notebook
     ├── confounder_control.{csv,json}       # Split 1 & Split 2 metrics across all 7 models
+    ├── cluster_bootstrap_ci.{csv,json}     # 183 cluster-bootstrapped 95% CIs across all benchmarks
     ├── calibration_reliability.{csv,json}  # Pre/post calibration Brier, ECE, and 10-bin reliability tables
     ├── youtube_channel_eval.{csv,json}     # Split 3 (89 videos + 5-fold CV) & Split 4 (211 Cross-Niche Shorts)
-    ├── modality_ablations.{csv,json}       # Rows 0-8 measured + Rows 9-12 Phase-2 planned
+    ├── modality_ablations.{csv,json}       # Rows 0-8b measured + Rows 9-12 Phase-2 planned
+    ├── goodhart_fix_ablation.{csv,json}    # Before/After Goodhart Pareto table (clean + orig & held-out spam)
     ├── confident_failures.{csv,json}       # Top-20 highest-confidence errors with structured tags & diagnoses
     ├── ab_hook_stress_test.{csv,json}      # 20 scripts x 4 perturbations (80 pairs) Goodhart stress test
-    ├── frontier_system1_vs_system2.{csv,json} # Measured System 1 vs TinyJev-4B + Gemini reference estimates
+    ├── frontier_system1_vs_system2.{csv,json} # System 1 vs OpenRouter Nemotron 550B/3.5 Super + TinyJev-4B
+    ├── frontier_300_pairs.csv              # Stratified 300-pair frontier sample metadata
     ├── compression_ratio.json              # Raw MP4 -> Parquet -> Scripts -> BGE -> Shards storage ratios
     ├── human_blind_test_100pairs.csv       # Strictly blind 100-pair human test (no labels/metrics)
     ├── human_blind_test_key.json           # Answer key + System 1 predictions for blind test
@@ -55,34 +67,16 @@ virality-s1/
 
 ## Quickstart CLI Usage
 
-### 1. Score Draft Scripts (A/B Grader)
 ```bash
-python3 scripts/ab_score.py --remote dell --texts \
-  "Stop paying \$20/mo for AI tools when your laptop runs this locally in 30 seconds." \
+# 1. Score & A/B-rank draft scripts using the Goodhart-hardened Pareto v2 ensemble
+python3 scripts/ab_score.py --remote dell --hardened --texts \
+  "Stop paying twenty dollars a month for AI when your laptop runs this locally." \
   "Hey guys today I wanted to share a quick update about software tools."
-```
 
-### 2. Freeze Pre-Publish Prediction & Log Live Outcome
-```bash
-# Before posting: hash script & freeze calibrated prediction
-python3 scripts/prospective_log.py freeze \
-  --title "Why Lightning Kills Whole Herds" \
-  --file path/to/script.txt \
-  --channel cedric-joel --batch-id batch-01
+# 2. Freeze a pre-publish prediction & log live outcomes later
+python3 scripts/prospective_log.py freeze --title "My Short" --file script.txt --channel cedric-joel
+python3 scripts/prospective_log.py log-outcome --prediction-id P... --video-id YT_ID --views 2450 --avg-view-pct 74.2
 
-# After posting: record real metrics & print live Brier/ECE/Spearman
-python3 scripts/prospective_log.py log-outcome \
-  --prediction-id P20261213... --video-id YOUTUBE_VIDEO_ID \
-  --views 2450 --avg-view-pct 74.2 --comments 8 --likes 92 --outlier-x 1.89
-```
-
-### 3. Run the 100-Pair Blind Human Benchmark
-```bash
+# 3. Run the 100-pair blind human test
 python3 scripts/human_blind_eval.py --limit 25
 ```
-
-## Storage & Hardware Architecture
-
-- **Mac (`/Users/joelc/.gemini/antigravity/scratch/virality-s1/`):** Tiny code, CLIs, and evaluation JSON/CSVs only (`1.8 MB` total).
-- **Dell (`/home/cedricjoel2/virality-s1/`):** Heavy parquet datasets, embeddings, checkpoints, and GPU execution (`GTX 1050 Ti 4 GB`, sequential GPU mutex).
-- **Phase-2 Colab TPU (Gemma 4 E2B):** Run multimodal audio/visual scoring against the pre-extracted Colab shards (`191.12 MB`, `260.16x` compressed vs filtered MP4s) to populate rows `9`–`12` of `modality_ablations.csv`.

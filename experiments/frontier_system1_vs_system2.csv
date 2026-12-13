@@ -1,7 +1,9 @@
-system,tier,status,n_pairs,pairwise_acc,brier_score,ece_10bin,batch1_ms_per_eval,batch1_ms_per_pair,batch32_ms_per_eval,batch32_ms_per_pair,elec_usd_per_10k_evals_b32,cloud_t4_usd_per_10k_evals_b32,elec_usd_per_10k_pairs_b1,cloud_t4_usd_per_10k_pairs_b1
-system1_model_a_bge_mlp,System 1 (Measured GTX 1050 Ti),MEASURED,150,0.606667,0.223752,0.132959,24.945,49.89,27.34,54.68,0.000854,0.026581,0.00156,0.048504
-system1_model_b_transformer,System 1 (Measured GTX 1050 Ti),MEASURED,150,0.7,0.19193,0.03828,18.913,37.827,29.956,59.911,0.000936,0.029124,0.001182,0.036776
-system1_calibrated_ensemble,System 1 (Measured GTX 1050 Ti),MEASURED,150,0.72,0.183715,0.064941,31.006,62.012,55.413,110.825,0.001732,0.053874,0.001938,0.06029
-system2_local_tinyjev_4b_q4,System 2 (Measured Local 4B LLM Judge),MEASURED,150,0.493333,0.436417,0.4344,3236.22,6472.44,3236.22,6472.44,0.101132,3.146325,0.202264,6.29265
-reference_gemini_2_5_flash_est,System 2 Reference API Estimate (Not Queried),reference_api_estimate,,,,,750.0,1500.0,750.0,1500.0,0.9,0.9,1.8,1.8
-reference_gemini_2_5_pro_est,System 2 Reference API Estimate (Not Queried),reference_api_estimate,,,,,2000.0,4000.0,2000.0,4000.0,11.25,11.25,22.5,22.5
+system,tier,eval_scope,status,n_pairs,pairwise_acc,brier_score,ece_10bin,acc_on_150_subset,batch1_ms_per_eval,batch1_ms_per_pair,batch32_ms_per_eval,batch32_ms_per_pair,elec_usd_per_10k_pairs_b1,elec_usd_per_10k_pairs_b32,cloud_t4_usd_per_10k_pairs_b1,cloud_t4_usd_per_10k_pairs_b32,paid_api_usd_per_10k_pairs,mean_prompt_tokens,mean_completion_tokens,parse_exact_rate
+system1_model_a_bge_mlp,System 1 (Measured GTX 1050 Ti),frontier_300,MEASURED,300.0,0.64,0.215192,0.052167,0.606667,12.944,25.888,25.823,51.646,0.000809,0.001614,0.025169,0.050211,0.025169,0.0,0.0,1.0
+system1_model_b_transformer,System 1 (Measured GTX 1050 Ti),frontier_300,MEASURED,300.0,0.7,0.195981,0.039672,0.7,17.091,34.183,29.835,59.671,0.001068,0.001865,0.033233,0.058013,0.033233,0.0,0.0,1.0
+system1_calibrated_ensemble,System 1 (Measured GTX 1050 Ti),frontier_300,MEASURED,300.0,0.733333,0.175326,0.059898,0.72,33.564,67.127,55.631,111.262,0.002098,0.003477,0.065262,0.108171,0.065262,0.0,0.0,1.0
+system2_frontier_nemotron_550b,System 2 Frontier: NVIDIA Nemotron 3 Ultra 550B (OpenRouter) [paid SKU: nvidia/nemotron-3-ultra-550b-a55b],frontier_300,MEASURED,300.0,0.53,0.391484,0.383967,0.526667,7714.58,15429.15,7714.58,15429.15,,,6.7139,6.7139,6.7139,475.7,440.6,1.0
+system2_frontier_nemotron_3_5_super,System 2 Frontier: NVIDIA Nemotron 3.5 Super VL (OpenRouter) [paid SKU: nvidia/nemotron-3.5-super-vl],frontier_300,MEASURED,300.0,0.563333,0.341133,0.3004,0.54,5537.91,11075.83,5537.91,11075.83,,,4.8986,4.8986,4.8986,475.7,890.5,1.0
+system2_local_tinyjev_4b_q4,System 2 (Measured Local 4B LLM Judge — Weak Baseline),frontier_150,MEASURED,150.0,0.493333,0.436417,0.4344,0.493333,3236.22,6472.44,3236.22,6472.44,0.202264,0.202264,6.292654,6.292654,6.292654,,,1.0
+reference_gemini_2_5_flash_est,System 2 Reference API Estimate (Not Queried),reference_estimate,reference_api_estimate,,,,,,750.0,1500.0,750.0,1500.0,,,1.8,1.8,1.8,600.0,150.0,
+reference_gemini_2_5_pro_est,System 2 Reference API Estimate (Not Queried),reference_estimate,reference_api_estimate,,,,,,2000.0,4000.0,2000.0,4000.0,,,22.5,22.5,22.5,600.0,150.0,

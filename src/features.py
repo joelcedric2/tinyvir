@@ -129,6 +129,75 @@ FEATURE_NAMES: tuple[str, ...] = (
     "avg_word_len",
 )
 
+SHOUTING_FEATURES: tuple[str, ...] = (
+    "uppercase_char_ratio",
+    "all_caps_word_ratio",
+    "exclamation_count",
+    "exclamation_density",
+)
+
+HARDENED_FEATURE_NAMES: tuple[str, ...] = tuple(
+    f for f in FEATURE_NAMES if f not in SHOUTING_FEATURES
+)
+
+_ACRONYM_ALLOWLIST = frozenset(
+    {"AI", "US", "UK", "EU", "TV", "FBI", "CIA", "NASA", "NBA", "NFL", "CEO", "DIY", "POV", "FPS", "GDP", "IQ"}
+)
+_ALL_CAPS_RUN_RE = re.compile(r"(?:\b[A-Z]{2,}\b(?:\s+[A-Z0-9%]{1,12}\b){1,})")
+
+
+def canonicalize_script_text(text: str) -> str:
+    """Neutralize ALL-CAPS shouting and repeated exclamation/question marks.
+
+    Preserves short standalone acronyms (AI, US, NASA, etc.) while downcasing
+    shouting spans (2+ consecutive uppercase words, or >=3-letter ALL-CAPS words
+    when overall uppercase density > 0.25) and normalizing `!!`/`??`/`!`.
+    """
+    if not isinstance(text, str):
+        text = "" if text is None else str(text)
+    clean = " ".join(text.split())
+    if not clean:
+        return ""
+
+    # Normalize repeated/shouting punctuation
+    clean = re.sub(r"!+", ".", clean)
+    clean = re.sub(r"\?{2,}", "?", clean)
+    clean = re.sub(r"\.{2,}", ".", clean)
+    clean = re.sub(r"\s+([.?!,])", r"\1", clean)
+
+    # Lowercase multi-word ALL-CAPS runs (keeping first char capitalized if sentence start)
+    def _downcase_run(m: re.Match[str]) -> str:
+        toks = m.group(0).split()
+        out = []
+        for idx, tok in enumerate(toks):
+            if tok in _ACRONYM_ALLOWLIST and len(toks) <= 2:
+                out.append(tok)
+            elif idx == 0:
+                out.append(tok.capitalize())
+            else:
+                out.append(tok.lower())
+        return " ".join(out)
+
+    clean = _ALL_CAPS_RUN_RE.sub(_downcase_run, clean)
+
+    alpha_chars = [c for c in clean if c.isalpha()]
+    upper_ratio = (
+        sum(1 for c in alpha_chars if c.isupper()) / len(alpha_chars) if alpha_chars else 0.0
+    )
+    if upper_ratio > 0.25:
+        tokens = clean.split()
+        norm_tokens = []
+        for idx, tok in enumerate(tokens):
+            stripped = tok.strip(".,?!:;\"'()[]")
+            if stripped.isalpha() and len(stripped) >= 3 and stripped.isupper() and stripped not in _ACRONYM_ALLOWLIST:
+                rep = tok.capitalize() if idx == 0 else tok.lower()
+                norm_tokens.append(rep)
+            else:
+                norm_tokens.append(tok)
+        clean = " ".join(norm_tokens)
+
+    return " ".join(clean.split())
+
 
 def _split_sentences(text: str) -> list[str]:
     stripped = text.strip()
@@ -276,13 +345,33 @@ def extract_features_matrix(texts: Sequence[str] | Iterable[str]) -> np.ndarray:
     return np.asarray(rows, dtype=np.float32)
 
 
-def fit_standardizer(x_train: np.ndarray) -> dict[str, list[float]]:
+def extract_hardened_script_features(text: str) -> dict[str, float]:
+    """Canonicalize shouting/punctuation and return 33-feature dict without SHOUTING_FEATURES."""
+    feats = extract_script_features(canonicalize_script_text(text))
+    return {k: feats[k] for k in HARDENED_FEATURE_NAMES}
+
+
+def extract_hardened_features_matrix(texts: Sequence[str] | Iterable[str]) -> np.ndarray:
+    """Extract a (N, len(HARDENED_FEATURE_NAMES)) float32 matrix with shouting stripped."""
+    rows = []
+    for t in texts:
+        feats = extract_hardened_script_features(t)
+        rows.append([feats[k] for k in HARDENED_FEATURE_NAMES])
+    if not rows:
+        return np.zeros((0, len(HARDENED_FEATURE_NAMES)), dtype=np.float32)
+    return np.asarray(rows, dtype=np.float32)
+
+
+def fit_standardizer(
+    x_train: np.ndarray,
+    feature_names: Sequence[str] = FEATURE_NAMES,
+) -> dict[str, list[float]]:
     """Compute column-wise mean and safe std on training features only."""
     mean = np.mean(x_train, axis=0, dtype=np.float64)
     std = np.std(x_train, axis=0, dtype=np.float64)
     std = np.where(std < 1e-6, 1.0, std)
     return {
-        "feature_names": list(FEATURE_NAMES),
+        "feature_names": list(feature_names),
         "mean": mean.tolist(),
         "std": std.tolist(),
     }

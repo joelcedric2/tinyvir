@@ -107,13 +107,31 @@ def build_notebook() -> nbformat.NotebookNode:
         )
     )
 
-    cells.append(new_markdown_cell("## 6. Cost / Latency / Quality Frontier: System 1 vs System 2 & Compression Ratios"))
+    cells.append(new_markdown_cell("## 6. Cost / Latency / Quality Frontier: System 1 vs OpenRouter Frontier System 2 & Compression Ratios"))
     cells.append(
         new_code_cell(
             "fr = json.loads((EXP_DIR / 'frontier_system1_vs_system2.json').read_text())\n"
-            "print(pd.DataFrame(fr['summary_rows'])[['system', 'status', 'pairwise_acc', 'brier_score', 'ece_10bin', 'batch1_ms_per_pair', 'batch32_ms_per_pair', 'elec_usd_per_10k_pairs_b1', 'cloud_t4_usd_per_10k_pairs_b1']].to_string(index=False))\n"
-            "print('\\n=== Frontier Comparisons ===')\n"
+            "print(pd.DataFrame(fr['summary_rows'])[['system', 'n_pairs', 'status', 'pairwise_acc', 'brier_score', 'ece_10bin', 'batch1_ms_per_pair', 'batch32_ms_per_pair', 'elec_usd_per_10k_pairs_b1', 'elec_usd_per_10k_pairs_b32', 'paid_api_usd_per_10k_pairs']].to_string(index=False))\n"
+            "print('\\n=== Frontier Comparisons (Apples-to-Apples Batch=1 & Batch=32) ===')\n"
             "print(json.dumps(fr['comparisons'], indent=2))"
+        )
+    )
+
+    cells.append(new_markdown_cell("## 7. Goodhart Clickbait Fix: Before/After Ablation (Clean + Original & Held-Out Spam)"))
+    cells.append(
+        new_code_cell(
+            "gh = pd.read_csv(EXP_DIR / 'goodhart_fix_ablation.csv')\n"
+            "print(gh[['variant', 'clean_test_overall', 'clean_acc_delta_pp', 'clean_within_creator', 'clean_temporal_test', 'orig_spam_fooled_rate', 'heldout_spam_fooled_rate', 'hook_removed_win_rate', 'flattened_intro_win_rate', 'truncated_payoff_win_rate']].to_string(index=False))"
+        )
+    )
+
+    cells.append(new_markdown_cell("## 8. Cluster-Bootstrapped 95% Confidence Intervals (Resampled by Creator / Video / Channel)"))
+    cells.append(
+        new_code_cell(
+            "ci = pd.read_csv(EXP_DIR / 'cluster_bootstrap_ci.csv')\n"
+            "key_models = ['baseline_naive_raw_views_lgbm', 'model_pairwise_transformer', 'model_calibrated_ensemble', 'fix_a_strip_and_canonicalize', 'fix_b_heavy_adversarial', 'fix_c_pareto_hardened', 'in_domain_5fold_ridge_cv', 'system1_calibrated_ensemble', 'openrouter_nemotron-3-ultra-550b-a55b', 'openrouter_nemotron-3.5-super-vl', 'system2_local_tinyjev_4b_q4', 'ensemble_minus_openrouter_nemotron-3-ultra-550b-a55b', 'ensemble_minus_openrouter_nemotron-3.5-super-vl']\n"
+            "sub_ci = ci[ci['model'].isin(key_models)]\n"
+            "print(sub_ci[['benchmark', 'metric', 'model', 'point_estimate', 'ci_95_low', 'ci_95_high', 'n_pairs_or_rows', 'n_clusters', 'cluster_unit']].to_string(index=False))"
         )
     )
 

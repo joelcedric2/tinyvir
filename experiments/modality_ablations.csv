@@ -8,6 +8,7 @@ ablation_id,description,status,pairwise_acc_overall,pairwise_acc_same_topic,pair
 6_script_finetuned_transformer,Fine-tuned distilroberta-base multi-head pairwise ranker,MEASURED,0.67545,0.669125,0.6594,0.412064,0.279875,0.208728,0.027347,0.03455,
 7_script_calibrated_ensemble,Val-blended & temperature-calibrated S1 ensemble,MEASURED,0.70315,0.691604,0.67905,0.468266,0.321899,0.19393,0.019088,0.0277,
 8_ablation_plus_onscreen_sticker_text,BGE(transcript + ON-SCREEN sticker_text) LGBM+MLP,MEASURED,0.6967,0.678099,0.6633,0.452063,0.310287,0.195938,0.010113,-0.00645,0.01545
+8b_goodhart_hardened_v2,Pareto hardened ensemble (75% canonicalized 33-feat + 25% train-only adversarial),MEASURED,0.6906,0.672057,0.64315,0.449611,0.308142,0.200591,0.038117,-0.01255,
 9_phase2_plus_audio_pacing,"Phase-2 planned: vocal prosody, WPM cadence, silence ratio",PLANNED_PHASE_2,,,,,,,,,
 10_phase2_plus_editing_motion,"Phase-2 planned: cut frequency, optical flow, visual pacing",PLANNED_PHASE_2,,,,,,,,,
 11_phase2_plus_visual_embeddings,Phase-2 planned: keyframe SigLIP/CLIP visual embeddings,PLANNED_PHASE_2,,,,,,,,,

@@ -11,8 +11,8 @@
       "kendall_composite": 0.0,
       "brier_score": 0.25,
       "ece_10bin": 0.0,
-      "delta_vs_prev": null,
-      "delta_vs_bge_lgbm": null
+      "delta_vs_prev": NaN,
+      "delta_vs_bge_lgbm": NaN
     },
     {
       "ablation_id": "1_wordcount_heuristic",
@@ -26,7 +26,7 @@
       "brier_score": 0.249884,
       "ece_10bin": 0.003819,
       "delta_vs_prev": 0.0121,
-      "delta_vs_bge_lgbm": null
+      "delta_vs_bge_lgbm": NaN
     },
     {
       "ablation_id": "2_naive_raw_view_regression",
@@ -40,7 +40,7 @@
       "brier_score": 0.249837,
       "ece_10bin": 0.060273,
       "delta_vs_prev": 0.04905,
-      "delta_vs_bge_lgbm": null
+      "delta_vs_bge_lgbm": NaN
     },
     {
       "ablation_id": "3_script_structural_only",
@@ -54,7 +54,7 @@
       "brier_score": 0.237981,
       "ece_10bin": 0.022333,
       "delta_vs_prev": 0.02685,
-      "delta_vs_bge_lgbm": null
+      "delta_vs_bge_lgbm": NaN
     },
     {
       "ablation_id": "4_script_frozen_bge_lgbm",
@@ -68,7 +68,7 @@
       "brier_score": 0.20312,
       "ece_10bin": 0.016521,
       "delta_vs_prev": 0.09325,
-      "delta_vs_bge_lgbm": null
+      "delta_vs_bge_lgbm": NaN
     },
     {
       "ablation_id": "5_script_frozen_bge_pairwise_mlp",
@@ -82,7 +82,7 @@
       "brier_score": 0.222959,
       "ece_10bin": 0.010317,
       "delta_vs_prev": -0.04035,
-      "delta_vs_bge_lgbm": null
+      "delta_vs_bge_lgbm": NaN
     },
     {
       "ablation_id": "6_script_finetuned_transformer",
@@ -96,7 +96,7 @@
       "brier_score": 0.208728,
       "ece_10bin": 0.027347,
       "delta_vs_prev": 0.03455,
-      "delta_vs_bge_lgbm": null
+      "delta_vs_bge_lgbm": NaN
     },
     {
       "ablation_id": "7_script_calibrated_ensemble",
@@ -110,7 +110,7 @@
       "brier_score": 0.19393,
       "ece_10bin": 0.019088,
       "delta_vs_prev": 0.0277,
-      "delta_vs_bge_lgbm": null
+      "delta_vs_bge_lgbm": NaN
     },
     {
       "ablation_id": "8_ablation_plus_onscreen_sticker_text",
@@ -127,66 +127,73 @@
       "delta_vs_bge_lgbm": 0.01545
     },
     {
+      "ablation_id": "8b_goodhart_hardened_v2",
+      "description": "Pareto hardened ensemble (75% canonicalized 33-feat + 25% train-only adversarial)",
+      "status": "MEASURED",
+      "pairwise_acc_overall": 0.6906,
+      "pairwise_acc_same_topic": 0.672057,
+      "pairwise_acc_temporal": 0.64315,
+      "spearman_composite": 0.449611,
+      "kendall_composite": 0.308142,
+      "brier_score": 0.200591,
+      "ece_10bin": 0.038117,
+      "delta_vs_prev": -0.01255
+    },
+    {
       "ablation_id": "9_phase2_plus_audio_pacing",
       "description": "Phase-2 planned: vocal prosody, WPM cadence, silence ratio",
       "status": "PLANNED_PHASE_2",
-      "pairwise_acc_overall": null,
-      "pairwise_acc_same_topic": null,
-      "pairwise_acc_temporal": null,
-      "spearman_composite": null,
-      "kendall_composite": null,
-      "brier_score": null,
-      "ece_10bin": null,
-      "delta_vs_prev": null,
-      "delta_vs_bge_lgbm": null
+      "pairwise_acc_overall": NaN,
+      "pairwise_acc_same_topic": NaN,
+      "pairwise_acc_temporal": NaN,
+      "spearman_composite": NaN,
+      "kendall_composite": NaN,
+      "brier_score": NaN,
+      "ece_10bin": NaN,
+      "delta_vs_prev": NaN,
+      "delta_vs_bge_lgbm": NaN
     },
     {
       "ablation_id": "10_phase2_plus_editing_motion",
       "description": "Phase-2 planned: cut frequency, optical flow, visual pacing",
       "status": "PLANNED_PHASE_2",
-      "pairwise_acc_overall": null,
-      "pairwise_acc_same_topic": null,
-      "pairwise_acc_temporal": null,
-      "spearman_composite": null,
-      "kendall_composite": null,
-      "brier_score": null,
-      "ece_10bin": null,
-      "delta_vs_prev": null,
-      "delta_vs_bge_lgbm": null
+      "pairwise_acc_overall": NaN,
+      "pairwise_acc_same_topic": NaN,
+      "pairwise_acc_temporal": NaN,
+      "spearman_composite": NaN,
+      "kendall_composite": NaN,
+      "brier_score": NaN,
+      "ece_10bin": NaN,
+      "delta_vs_prev": NaN,
+      "delta_vs_bge_lgbm": NaN
     },
     {
       "ablation_id": "11_phase2_plus_visual_embeddings",
       "description": "Phase-2 planned: keyframe SigLIP/CLIP visual embeddings",
       "status": "PLANNED_PHASE_2",
-      "pairwise_acc_overall": null,
-      "pairwise_acc_same_topic": null,
-      "pairwise_acc_temporal": null,
-      "spearman_composite": null,
-      "kendall_composite": null,
-      "brier_score": null,
-      "ece_10bin": null,
-      "delta_vs_prev": null,
-      "delta_vs_bge_lgbm": null
+      "pairwise_acc_overall": NaN,
+      "pairwise_acc_same_topic": NaN,
+      "pairwise_acc_temporal": NaN,
+      "spearman_composite": NaN,
+      "kendall_composite": NaN,
+      "brier_score": NaN,
+      "ece_10bin": NaN,
+      "delta_vs_prev": NaN,
+      "delta_vs_bge_lgbm": NaN
     },
     {
       "ablation_id": "12_phase2_plus_gemma4_e2b_tpu",
       "description": "Phase-2 planned: Gemma 4 E2B multimodal TPU judge",
       "status": "PLANNED_PHASE_2",
-      "pairwise_acc_overall": null,
-      "pairwise_acc_same_topic": null,
-      "pairwise_acc_temporal": null,
-      "spearman_composite": null,
-      "kendall_composite": null,
-      "brier_score": null,
-      "ece_10bin": null,
-      "delta_vs_prev": null,
-      "delta_vs_bge_lgbm": null
+      "pairwise_acc_overall": NaN,
+      "pairwise_acc_same_topic": NaN,
+      "pairwise_acc_temporal": NaN,
+      "spearman_composite": NaN,
+      "kendall_composite": NaN,
+      "brier_score": NaN,
+      "ece_10bin": NaN,
+      "delta_vs_prev": NaN,
+      "delta_vs_bge_lgbm": NaN
     }
-  ],
-  "sticker_blend_weights": [
-    0.6741,
-    0.2272,
-    0.0987
-  ],
-  "sticker_non_empty_rows": 1932
+  ]
 }
