@@ -490,8 +490,8 @@ def main() -> None:
     parser.add_argument("--weights", type=str, default=None, help="e.g. comment=0.35,share=0.25,save=0.15,reach=0.15,like=0.10")
     parser.add_argument("--model", type=str, default="ensemble", choices=["ensemble", "transformer", "bge_mlp", "lgbm"])
     parser.add_argument("--hardened", action="store_true", help="Use Goodhart-hardened v2 models (canonicalized text + 33 features).")
-    parser.add_argument("--models_dir", type=Path, default=Path("/home/cedricjoel2/tinyvir/models"))
-    parser.add_argument("--hf_cache", type=Path, default=Path("/home/cedricjoel2/tinyvir/.hf_cache"))
+    parser.add_argument("--models_dir", type=Path, default=None, help="Directory with model checkpoints (defaults to ./models).")
+    parser.add_argument("--hf_cache", type=Path, default=None, help="Hugging Face cache directory (defaults to ./.hf_cache).")
     parser.add_argument("--remote", type=str, default=None, help="Optional SSH host (e.g. 'dell') to score remotely.")
     parser.add_argument("--out_json", type=Path, default=None, help="Save structured JSON output to path.")
     parser.add_argument("--json_only", action="store_true", help="Print only structured JSON to stdout.")
@@ -512,11 +512,11 @@ def main() -> None:
             "--json_only",
             "--model",
             args.model,
-            "--models_dir",
-            str(args.models_dir),
-            "--hf_cache",
-            str(args.hf_cache),
         ]
+        if args.models_dir is not None:
+            remote_cmd.extend(["--models_dir", str(args.models_dir)])
+        if args.hf_cache is not None:
+            remote_cmd.extend(["--hf_cache", str(args.hf_cache)])
         if args.weights:
             remote_cmd.extend(["--weights", args.weights])
         if args.hardened:
@@ -530,12 +530,14 @@ def main() -> None:
         )
         payload = json.loads(proc.stdout)
     else:
+        models_dir = args.models_dir if args.models_dir is not None else (_ROOT_DIR / "models")
+        hf_cache = args.hf_cache if args.hf_cache is not None else (_ROOT_DIR / ".hf_cache")
         payload = score_locally(
             items=items,
-            models_dir=args.models_dir,
+            models_dir=models_dir,
             model_choice=args.model,
             weights=weights,
-            hf_cache=args.hf_cache,
+            hf_cache=hf_cache,
             hardened=args.hardened,
         )
 
