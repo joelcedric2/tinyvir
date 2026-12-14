@@ -1,0 +1,363 @@
+{
+  "audio_cols": [
+    "has_audio",
+    "audio_dur_sec",
+    "true_wpm",
+    "rms_mean",
+    "rms_std",
+    "rms_p90",
+    "rms_p10",
+    "rms_dynamic_range_db",
+    "hook_rms_mean",
+    "hook_to_body_rms_ratio",
+    "silence_ratio",
+    "hook_silence_ratio",
+    "speech_bursts_per_sec",
+    "mean_pause_sec",
+    "max_pause_sec",
+    "zcr_mean",
+    "zcr_std",
+    "spectral_centroid_mean",
+    "spectral_centroid_std",
+    "spectral_bandwidth_mean",
+    "spectral_rolloff_mean",
+    "spectral_flatness_mean",
+    "onset_rate_per_sec",
+    "hook_onset_rate_per_sec",
+    "tempo_bpm",
+    "pitch_proxy_mean",
+    "pitch_proxy_std"
+  ],
+  "edit_cols": [
+    "video_dur_sec",
+    "aspect_ratio",
+    "is_vertical",
+    "cut_count",
+    "cuts_per_sec",
+    "hook_3s_cut_count",
+    "median_shot_len_sec",
+    "shot_len_std",
+    "cut_rate_first_half_vs_second",
+    "motion_mean",
+    "motion_std",
+    "motion_p90",
+    "hook_motion_mean",
+    "hook_to_body_motion_ratio",
+    "static_frame_ratio",
+    "luma_mean",
+    "luma_std",
+    "luma_hook_mean",
+    "sat_mean",
+    "sat_std",
+    "colorfulness_mean",
+    "sharpness_laplacian_mean",
+    "edge_density_mean",
+    "edge_density_std",
+    "center_vs_border_energy_ratio",
+    "face_present_ratio",
+    "face_in_hook_3s",
+    "face_area_ratio_mean"
+  ],
+  "standalone_diagnostics": [
+    {
+      "ablation_id": "diag_audio_only",
+      "description": "Standalone Audio Pacing & Prosody (27 features, zero text/visual)",
+      "status": "MEASURED",
+      "pairwise_acc_overall": 0.59195,
+      "pairwise_acc_same_topic": 0.57299,
+      "pairwise_acc_cross_topic": 0.62375,
+      "pairwise_acc_temporal": 0.61265,
+      "pairwise_acc_within_creator": 0.555358,
+      "pairwise_acc_within_creator_macro": 0.561467,
+      "frontier_300_acc": 0.626667,
+      "frontier_300_brier": 0.233273,
+      "frontier_300_ece": 0.046486,
+      "spearman_composite": 0.213326,
+      "kendall_composite": 0.142102,
+      "brier_score": 0.242535,
+      "ece_10bin": 0.05456,
+      "delta_vs_prev": 0.09195,
+      "delta_vs_bge_lgbm": -0.0893,
+      "temp_scale_a": 7.758204,
+      "neural_params_new": 62021
+    },
+    {
+      "ablation_id": "diag_editing_motion_only",
+      "description": "Standalone Editing, Cuts & Optical Flow (28 features, zero text/audio)",
+      "status": "MEASURED",
+      "pairwise_acc_overall": 0.6683,
+      "pairwise_acc_same_topic": 0.663438,
+      "pairwise_acc_cross_topic": 0.688875,
+      "pairwise_acc_temporal": 0.6426,
+      "pairwise_acc_within_creator": 0.526456,
+      "pairwise_acc_within_creator_macro": 0.426576,
+      "frontier_300_acc": 0.7,
+      "frontier_300_brier": 0.195466,
+      "frontier_300_ece": 0.059802,
+      "spearman_composite": 0.354933,
+      "kendall_composite": 0.239255,
+      "brier_score": 0.211457,
+      "ece_10bin": 0.038561,
+      "delta_vs_prev": 0.1683,
+      "delta_vs_bge_lgbm": -0.01295,
+      "temp_scale_a": 10.654223,
+      "neural_params_new": 62117
+    },
+    {
+      "ablation_id": "diag_visual_siglip2_only",
+      "description": "Standalone SigLIP2 Keyframe Visual Embeddings (768x2 + 6 dynamics, zero text/audio)",
+      "status": "MEASURED",
+      "pairwise_acc_overall": 0.77865,
+      "pairwise_acc_same_topic": 0.768725,
+      "pairwise_acc_cross_topic": 0.79675,
+      "pairwise_acc_temporal": 0.7146,
+      "pairwise_acc_within_creator": 0.738106,
+      "pairwise_acc_within_creator_macro": 0.589959,
+      "frontier_300_acc": 0.77,
+      "frontier_300_brier": 0.147809,
+      "frontier_300_ece": 0.058872,
+      "spearman_composite": 0.591447,
+      "kendall_composite": 0.414928,
+      "brier_score": 0.152675,
+      "ece_10bin": 0.017645,
+      "delta_vs_prev": 0.27865,
+      "delta_vs_bge_lgbm": 0.0974,
+      "temp_scale_a": 8.459168,
+      "neural_params_new": 322725
+    }
+  ],
+  "cumulative_rows": [
+    {
+      "ablation_id": "9_phase2_plus_audio_pacing",
+      "description": "TinyVir-Sc-v1.0.0 + Audio Pacing & Prosody (27 vocal/RMS/pause/WPM features)",
+      "status": "MEASURED",
+      "pairwise_acc_overall": 0.69635,
+      "pairwise_acc_same_topic": 0.681919,
+      "pairwise_acc_cross_topic": 0.723,
+      "pairwise_acc_temporal": 0.6849,
+      "pairwise_acc_within_creator": 0.60916,
+      "pairwise_acc_within_creator_macro": 0.666445,
+      "frontier_300_acc": 0.746667,
+      "frontier_300_brier": 0.173929,
+      "frontier_300_ece": 0.064423,
+      "spearman_composite": 0.46417,
+      "kendall_composite": 0.316195,
+      "brier_score": 0.197519,
+      "ece_10bin": 0.041646,
+      "delta_vs_prev": -0.0068,
+      "delta_vs_bge_lgbm": 0.0151,
+      "temp_scale_a": 9.772315,
+      "neural_params_new": 232842
+    },
+    {
+      "ablation_id": "10_phase2_plus_editing_motion",
+      "description": "Row 9 + Editing, Scene Cuts, Optical Flow & Face Framing (28 features)",
+      "status": "MEASURED",
+      "pairwise_acc_overall": 0.7295,
+      "pairwise_acc_same_topic": 0.71968,
+      "pairwise_acc_cross_topic": 0.749875,
+      "pairwise_acc_temporal": 0.7298,
+      "pairwise_acc_within_creator": 0.648733,
+      "pairwise_acc_within_creator_macro": 0.58202,
+      "frontier_300_acc": 0.79,
+      "frontier_300_brier": 0.146959,
+      "frontier_300_ece": 0.059376,
+      "spearman_composite": 0.518554,
+      "kendall_composite": 0.355548,
+      "brier_score": 0.179694,
+      "ece_10bin": 0.035908,
+      "delta_vs_prev": 0.03315,
+      "delta_vs_bge_lgbm": 0.04825,
+      "temp_scale_a": 10.292002,
+      "neural_params_new": 238218
+    },
+    {
+      "ablation_id": "11_phase2_plus_visual_embeddings",
+      "description": "TinyVir-MM-Fast: Row 10 + SigLIP2-base-patch16-224 keyframe embeddings (mean+hook+dynamics)",
+      "status": "MEASURED",
+      "pairwise_acc_overall": 0.78195,
+      "pairwise_acc_same_topic": 0.773167,
+      "pairwise_acc_cross_topic": 0.79925,
+      "pairwise_acc_temporal": 0.76865,
+      "pairwise_acc_within_creator": 0.702534,
+      "pairwise_acc_within_creator_macro": 0.709631,
+      "frontier_300_acc": 0.826667,
+      "frontier_300_brier": 0.129607,
+      "frontier_300_ece": 0.070244,
+      "spearman_composite": 0.614703,
+      "kendall_composite": 0.431942,
+      "brier_score": 0.15027,
+      "ece_10bin": 0.020122,
+      "delta_vs_prev": 0.05245,
+      "delta_vs_bge_lgbm": 0.1007,
+      "temp_scale_a": 11.886105,
+      "neural_params_new": 814538
+    }
+  ],
+  "split1_weights": {
+    "diag_audio_only": {
+      "weights": {
+        "diag_audio_only_lgbm_reg": 0.778842,
+        "diag_audio_only_lgbm_rank": 0.13867,
+        "diag_audio_only_fusion_mlp": 0.082488
+      },
+      "temp_a": 7.758203563667862,
+      "platt": [
+        7.746109956504449,
+        -0.02078923154290822
+      ]
+    },
+    "diag_editing_motion_only": {
+      "weights": {
+        "diag_editing_motion_only_lgbm_reg": 0.868892,
+        "diag_editing_motion_only_lgbm_rank": 0.031168,
+        "diag_editing_motion_only_fusion_mlp": 0.09994
+      },
+      "temp_a": 10.65422268772259,
+      "platt": [
+        10.64034449759441,
+        -0.029672460796173937
+      ]
+    },
+    "diag_visual_siglip2_only": {
+      "weights": {
+        "diag_visual_siglip2_only_lgbm_reg": 0.641068,
+        "diag_visual_siglip2_only_lgbm_rank": 0.074653,
+        "diag_visual_siglip2_only_fusion_mlp": 0.284279
+      },
+      "temp_a": 8.459167965685387,
+      "platt": [
+        8.4528369434963,
+        -0.021762273050326613
+      ]
+    },
+    "row9_plus_audio": {
+      "weights": {
+        "tinyvir_sc_v1_0_0": 0.638188,
+        "row9_plus_audio_lgbm_reg": 0.107891,
+        "row9_plus_audio_lgbm_rank": 0.091662,
+        "row9_plus_audio_fusion_mlp": 0.009686,
+        "row9_plus_audio_pure_mm_mlp": 0.152573
+      },
+      "temp_a": 9.772314623320877,
+      "platt": [
+        9.763856024552705,
+        -0.03165621196874462
+      ]
+    },
+    "row10_plus_editing": {
+      "weights": {
+        "tinyvir_sc_v1_0_0": 0.445522,
+        "row10_plus_editing_lgbm_reg": 0.227242,
+        "row10_plus_editing_lgbm_rank": 0.14572,
+        "row10_plus_editing_fusion_mlp": 0.024126,
+        "row10_plus_editing_pure_mm_mlp": 0.15739
+      },
+      "temp_a": 10.292001972400659,
+      "platt": [
+        10.282022426226943,
+        -0.026747634158525123
+      ]
+    },
+    "row11_tinyvir_mm_fast": {
+      "weights": {
+        "tinyvir_sc_v1_0_0": 0.307198,
+        "row11_tinyvir_mm_fast_lgbm_reg": 0.371858,
+        "row11_tinyvir_mm_fast_lgbm_rank": 0.096861,
+        "row11_tinyvir_mm_fast_fusion_mlp": 0.079944,
+        "row11_tinyvir_mm_fast_pure_mm_mlp": 0.144139
+      },
+      "temp_a": 11.886105007525893,
+      "platt": [
+        11.872829037839823,
+        -0.027209761766283723
+      ]
+    }
+  },
+  "split2_weights": {
+    "diag_audio_only": {
+      "weights": {
+        "diag_audio_only_lgbm_reg": 0.712288,
+        "diag_audio_only_lgbm_rank": 0.247977,
+        "diag_audio_only_fusion_mlp": 0.039735
+      },
+      "temp_a": 3.2838822876143983,
+      "platt": [
+        3.28204610602005,
+        -0.001084227160979536
+      ]
+    },
+    "diag_editing_motion_only": {
+      "weights": {
+        "diag_editing_motion_only_lgbm_reg": 0.166241,
+        "diag_editing_motion_only_lgbm_rank": 0.377487,
+        "diag_editing_motion_only_fusion_mlp": 0.456272
+      },
+      "temp_a": 3.5048250190342065,
+      "platt": [
+        3.5041099757752834,
+        -0.00026652689223912037
+      ]
+    },
+    "diag_visual_siglip2_only": {
+      "weights": {
+        "diag_visual_siglip2_only_lgbm_reg": 0.595478,
+        "diag_visual_siglip2_only_lgbm_rank": 0.181239,
+        "diag_visual_siglip2_only_fusion_mlp": 0.223283
+      },
+      "temp_a": 8.657168412526115,
+      "platt": [
+        8.651468425990464,
+        0.0015437262210247142
+      ]
+    },
+    "row9_plus_audio": {
+      "weights": {
+        "tinyvir_sc_v1_0_0": 0.590861,
+        "row9_plus_audio_lgbm_reg": 3.7e-05,
+        "row9_plus_audio_lgbm_rank": 0.314117,
+        "row9_plus_audio_fusion_mlp": 0.026315,
+        "row9_plus_audio_pure_mm_mlp": 0.06867
+      },
+      "temp_a": 6.105132824748877,
+      "platt": [
+        6.103026753787201,
+        -0.007473469395418354
+      ]
+    },
+    "row10_plus_editing": {
+      "weights": {
+        "tinyvir_sc_v1_0_0": 0.455941,
+        "row10_plus_editing_lgbm_reg": 0.261256,
+        "row10_plus_editing_lgbm_rank": 0.196156,
+        "row10_plus_editing_fusion_mlp": 0.010455,
+        "row10_plus_editing_pure_mm_mlp": 0.076191
+      },
+      "temp_a": 7.633441040888255,
+      "platt": [
+        7.629731476337121,
+        -0.010294677487724434
+      ]
+    },
+    "row11_tinyvir_mm_fast": {
+      "weights": {
+        "tinyvir_sc_v1_0_0": 0.219529,
+        "row11_tinyvir_mm_fast_lgbm_reg": 0.228092,
+        "row11_tinyvir_mm_fast_lgbm_rank": 0.203949,
+        "row11_tinyvir_mm_fast_fusion_mlp": 0.230153,
+        "row11_tinyvir_mm_fast_pure_mm_mlp": 0.118276
+      },
+      "temp_a": 9.050053870671162,
+      "platt": [
+        9.044364058406119,
+        -0.009330501440473609
+      ]
+    }
+  },
+  "tinyvir_mm_fast_params": {
+    "fusion_plus_pure_mm_mlp_params": 814538,
+    "fusion_mlp_params": 461669,
+    "pure_mm_mlp_params": 352869
+  },
+  "elapsed_sec": 1620.09
+}

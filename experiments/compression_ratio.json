@@ -27,7 +27,14 @@
     "bge_small_embeddings_npy_bytes": 9848960,
     "bge_small_embeddings_npy_mb": 9.39,
     "colab_shards_total_bytes": 200405661,
-    "colab_shards_total_mb": 191.12
+    "colab_shards_total_mb": 191.12,
+    "phase2_audio_features_bytes": 896416,
+    "phase2_editing_motion_bytes": 832696,
+    "phase2_siglip2_embeddings_bytes": 18483712,
+    "phase2_compact_features_total_bytes": 20212824,
+    "phase2_compact_features_total_mb": 19.28,
+    "phase2_mm_keyframes_6412_bytes": 194474073,
+    "phase2_mm_audio_10s_6412_bytes": 198692809
   },
   "compression_ratios": {
     "raw_mp4_all_vs_shofo_metadata": 1184.22,
@@ -36,7 +43,8 @@
     "raw_mp4_filtered_vs_bge_embeddings": 5293.61,
     "raw_mp4_filtered_vs_colab_shards": 260.16,
     "raw_mp4_all_vs_colab_shards": 1725.21,
-    "shofo_metadata_vs_tiktok_scripts": 78.63
+    "shofo_metadata_vs_tiktok_scripts": 78.63,
+    "raw_mp4_filtered_vs_phase2_compact_features": 2579.38
   },
   "sampled_headers": [
     {

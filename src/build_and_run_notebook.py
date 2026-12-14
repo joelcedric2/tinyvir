@@ -17,11 +17,12 @@ def build_notebook() -> nbformat.NotebookNode:
 
     cells.append(
         new_markdown_cell(
-            "# TinyVir-Sc-v1.0.0 — System-1 Viral Script A/B Scorer Benchmarks & Evaluation\n\n"
-            "Reproducible verification notebook loading all precomputed Phase-1 evaluation artifacts "
-            "across 4 benchmarks (Creator-Disjoint TikTok Holdout, Strict Zero-Leakage Temporal Forward Test, "
-            "Cedric's 89 Scripted YouTube Videos, and 211 Cross-Niche YouTube Shorts), plus Calibration, "
-            "Modality Ablations, Confident Failures, Controlled Hook Stress Tests, and the System 1 vs System 2 Frontier."
+            "# TinyVir — Phase 1 & Phase 2 Multimodal Virality Ranking Benchmarks\n\n"
+            "Reproducible verification notebook loading all precomputed Phase-1 and Phase-2 evaluation artifacts "
+            "across Creator-Disjoint TikTok Holdout, Strict Zero-Leakage Temporal Forward Test, "
+            "Cedric's 89 Scripted YouTube Videos, and 211 Cross-Niche YouTube Shorts, plus Calibration, "
+            "Full Modality Ablations (Rows 0-12b), Phase-2 Failure Recovery, Controlled Hook Stress Tests, "
+            "and the System 1 vs System 2 Frontier."
         )
     )
 
@@ -85,7 +86,7 @@ def build_notebook() -> nbformat.NotebookNode:
         )
     )
 
-    cells.append(new_markdown_cell("## 4. Modality Ablations (Rows 0-8 Measured, Rows 9-12 Planned Phase 2)"))
+    cells.append(new_markdown_cell("## 4. Modality Ablations (Rows 0-12b All Measured)"))
     cells.append(
         new_code_cell(
             "abl = pd.read_csv(EXP_DIR / 'modality_ablations.csv')\n"
@@ -137,6 +138,23 @@ def build_notebook() -> nbformat.NotebookNode:
             "print('\\n=== Within-Creator Sensitivity: Pair-Weighted vs Creator-Macro (61 Unseen Creators) ===')\n"
             "wc_ci = ci[(ci['benchmark'] == 'split1_within_creator') & ci['metric'].isin(['pw_within_creator_all', 'pw_within_creator_macro_by_creator'])]\n"
             "print(wc_ci[['metric', 'model', 'point_estimate', 'ci_95_low', 'ci_95_high', 'cluster_unit']].to_string(index=False))"
+        )
+    )
+
+    cells.append(new_markdown_cell("## 9. Phase 2 Multimodal Evaluation (1,000-Rep Cluster CIs, Failure Audit & Compression)"))
+    cells.append(
+        new_code_cell(
+            "p2 = pd.read_csv(EXP_DIR / 'phase2_multimodal_summary.csv')\n"
+            "p2_key = p2[p2['metric'].isin(['pw_overall', 'pw_same_topic', 'pw_within_creator_all', 'pw_within_creator_macro_by_creator', 'pairwise_acc', 'brier', 'ece'])]\n"
+            "print(p2_key[['benchmark', 'metric', 'model', 'point_estimate', 'ci_95_low', 'ci_95_high', 'n_clusters']].to_string(index=False))\n"
+            "print('\\n=== Frontier 300 Paired Deltas (Phase 2 vs Baselines) ===')\n"
+            "print(p2[p2['benchmark'] == 'frontier_300_paired_diff'][['metric', 'point_estimate', 'ci_95_low', 'ci_95_high']].to_string(index=False))\n"
+            "rec = json.loads((EXP_DIR / 'phase2_failure_recovery.json').read_text())\n"
+            "print('\\n=== Phase-1 Confident Failure Recovery Summary ===')\n"
+            "print(json.dumps(rec['summary'], indent=2))\n"
+            "comp_r = json.loads((EXP_DIR / 'compression_ratio.json').read_text())\n"
+            "print('\\n=== Storage Compression Ratios ===')\n"
+            "print(json.dumps(comp_r['compression_ratios'], indent=2))"
         )
     )
 

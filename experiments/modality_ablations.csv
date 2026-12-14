@@ -9,7 +9,8 @@ ablation_id,description,status,pairwise_acc_overall,pairwise_acc_same_topic,pair
 7_script_calibrated_ensemble,Val-blended & temperature-calibrated S1 ensemble,MEASURED,0.70315,0.691604,0.67905,0.468266,0.321899,0.19393,0.019088,0.0277,
 8_ablation_plus_onscreen_sticker_text,BGE(transcript + ON-SCREEN sticker_text) LGBM+MLP,MEASURED,0.6967,0.678099,0.6633,0.452063,0.310287,0.195938,0.010113,-0.00645,0.01545
 8b_goodhart_hardened_v2,Pareto hardened ensemble (75% canonicalized 33-feat + 25% train-only adversarial),MEASURED,0.6906,0.672057,0.64315,0.449611,0.308142,0.200591,0.038117,-0.01255,
-9_phase2_plus_audio_pacing,"Phase-2 planned: vocal prosody, WPM cadence, silence ratio",PLANNED_PHASE_2,,,,,,,,,
-10_phase2_plus_editing_motion,"Phase-2 planned: cut frequency, optical flow, visual pacing",PLANNED_PHASE_2,,,,,,,,,
-11_phase2_plus_visual_embeddings,Phase-2 planned: keyframe SigLIP/CLIP visual embeddings,PLANNED_PHASE_2,,,,,,,,,
-12_phase2_plus_gemma4_e2b_tpu,Phase-2 planned: Gemma 4 E2B multimodal TPU judge,PLANNED_PHASE_2,,,,,,,,,
+9_phase2_plus_audio_pacing,TinyVir-Sc-v1.0.0 + Audio Pacing & Prosody (27 features),MEASURED,0.69635,0.681919,0.6849,0.46417,0.316195,0.197519,0.041646,-0.0068,0.0151
+10_phase2_plus_editing_motion,"Row 9 + Editing, Cuts & Optical Flow (28 features)",MEASURED,0.7295,0.71968,0.7298,0.518554,0.355548,0.179694,0.035908,0.03315,0.04825
+11_phase2_plus_visual_embeddings,TinyVir-MM-Fast: Row 10 + SigLIP2 keyframe embeddings,MEASURED,0.78195,0.773167,0.76865,0.614703,0.431942,0.15027,0.020122,0.05245,0.1007
+12_phase2_plus_gemma4_e2b_mm,Gemma-4-E2B-MM native multimodal LoRA ranker,MEASURED,0.7405,0.720036,0.66095,0.527347,0.366108,0.176235,0.017225,-0.04145,0.05925
+12b_tinyvir_mm_v1_0_0_ensemble,TinyVir-MM-v1.0.0 calibrated multimodal ensemble (Gemma-4-E2B-MM + MM-Fast + Sc-v1.0.0),MEASURED,0.7842,0.775655,0.76915,0.617793,0.435452,0.14818,0.018485,0.0437,0.10295
