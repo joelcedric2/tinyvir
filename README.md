@@ -1,12 +1,12 @@
 # TinyVir
 
-TinyVir scores and A/B-ranks short-form video scripts — and finished `.mp4` videos — by predicted audience engagement (comments, shares, saves, likes, and reach) **before you post**. It runs locally in milliseconds without a massive cloud LLM and strips out follower-count bias so a strong video from a small creator ranks fairly.
+TinyVir helps short-form creators decide **which draft script or `.mp4` video cut to post** before uploading. Given two or more options, it predicts which one is more likely to earn higher audience engagement (comments, shares, saves, likes, and reach) without calling a huge cloud AI or favoring accounts just because they already have millions of followers.
 
 ---
 
 ## Quickstart: How to Use TinyVir
 
-> **Note on model weights:** Trained checkpoints are not committed to git so this repo stays small and respects upstream dataset licenses (`Shofo` and `Lingbow`). To build or train weights locally first, see [Training Your Own Weights](docs/BENCHMARKS.md#training-your-own-weights).
+> **Where are the model weights?** Pre-trained weights are not stored in this git repository so the download stays small (`< 10 MB`) and respects the licenses of the TikTok datasets (`Shofo` and `Lingbow`). To build or train weights locally first, follow [`docs/REPRODUCE.md`](docs/REPRODUCE.md).
 
 ### 1. Install
 
@@ -16,9 +16,9 @@ cd tinyvir
 pip install torch transformers lightgbm sentence-transformers "numpy<2.3" pandas scipy joblib "opencv-python-headless<5" imageio-ffmpeg
 ```
 
-### 2. Compare two or more draft scripts (before filming)
+### 2. Rank draft scripts (before filming)
 
-Use `--hardened` to turn on clickbait protection so ALL-CAPS hype cannot game the score:
+Pass two or more spoken scripts. Add `--hardened` to stop ALL-CAPS hype or clickbait tricks from inflating scores:
 
 ```bash
 python3 scripts/ab_score.py --hardened --texts \
@@ -35,37 +35,23 @@ Rank  ID       Words  EstSec    Comp    Comm   Share    Save    Like   Reach  Ho
    2  draft_2     13     5.0  0.4991  0.5401  0.5029  0.4657  0.3575  0.4979  Hey guys today I wanted to share
 ```
 
-- **Comp** is the overall blended score; **Comm / Share / Save / Like / Reach** break down where each draft wins.
-- Notice `draft_1` wins clearly on predicted **comments (`0.721`)** and **shares (`0.704`)** — the strongest organic growth signals.
+- **Comp** is the overall score (higher wins); **Comm / Share / Save / Like / Reach** show which kind of reaction each script drives.
+- You can also pass a folder of `.txt` files (`--files path/to/drafts/`), a JSON file (`--scripts_json drafts.json`), or re-weight what matters to you (`--weights share=0.5,comment=0.3,save=0.2,like=0.0,reach=0.0`).
 
-You can also rank a folder of `.txt` files, pass a JSON list, or re-weight what you care about most:
+### 3. Rank finished videos (`.mp4`)
 
-```bash
-# Rank every .txt script in a folder
-python3 scripts/ab_score.py --hardened --files path/to/drafts/
-
-# Prioritize shares and saves above everything else
-python3 scripts/ab_score.py --hardened \
-  --weights share=0.5,comment=0.3,save=0.2,like=0.0,reach=0.0 \
-  --files path/to/drafts/
-```
-
-### 3. Compare two or more finished videos (`.mp4`)
-
-Once you have exported video cuts, `scripts/mm_score.py` uses **`TinyVir-MM-Fast`** to combine spoken script, audio pacing, scene cuts, camera motion, and visual keyframes:
+Once you have exported video edits, `scripts/mm_score.py` runs **`TinyVir-MM-Fast`** using the spoken words, audio pacing, scene cuts, camera motion, and video frames:
 
 ```bash
 python3 scripts/mm_score.py --videos cut_a.mp4 cut_b.mp4 \
   --transcripts "Stop paying twenty dollars a month for AI..." "Hey guys today I wanted to share..."
 ```
 
-*(If a `.txt` transcript sits next to each video, e.g. `cut_a.txt`, it is loaded automatically; pass `--auto_transcribe` to transcribe audio on the fly with `whisper-tiny.en`.)*
+*(Put `cut_a.txt` next to `cut_a.mp4` to load scripts automatically, or add `--auto_transcribe` to transcribe speech locally with Whisper.)*
 
 **Sample output:**
 
 ```text
-TinyVir-MM-Fast Multimodal A/B Grader | device=cuda | weights={'comment': 0.35, 'share': 0.25, 'save': 0.15, 'reach': 0.15, 'like': 0.1}
---------------------------------------------------------------------------------------------------------------------
 Rank  Video ID                Dur(s)    Comp    Comm   Share    Save    Like   Reach  Cuts/s  HookCuts  Motion  FaceHook
 --------------------------------------------------------------------------------------------------------------------
    1  cut_a                    126.7  0.4763  0.5480  0.4632  0.3365  0.4405  0.5853    0.07         0    4.06     False
@@ -76,9 +62,9 @@ Audio & Pacing Diagnostics:
   #2 cut_b: audio=True, wpm=129.6, hook/body_rms=0.21, silence=0.5%, bpm=208.3, shot_med=2.75s, hook/body_motion=0.11, face_ratio=0%
 ```
 
-### 4. Track predictions against real post results (optional)
+### 4. Log real upload results (optional)
 
-Freeze a timestamped prediction before uploading a video, then log how it actually performed after posting:
+Save a timestamped prediction before posting, then record real views and retention later to verify accuracy on your own channel:
 
 ```bash
 python3 scripts/prospective_log.py freeze --title "My Short" --file script.txt --channel my-channel
@@ -89,28 +75,44 @@ python3 scripts/prospective_log.py log-outcome --prediction-id <PRED_ID> --video
 
 ## How Well Does It Work?
 
-- **Beats models 4,000x larger (scripts only):** On the 300-pair unseen benchmark, `TinyVir-Sc-v1.0.0` picks the higher-engagement script **73.3%** of the time, beating `nemotron-3-ultra-550b` (53.0%), `nemotron-3.5-super-vl` (56.3%), and Perplexity's `pplx-decider-v1.3` 27B / 4B decision models (57.3% / 60.0%).
-- **Multimodal jumps to 78.4% overall and 82.7% on Frontier 300:** Adding audio pacing, editing/cuts/motion, visual keyframes (`SigLIP2`), and `Gemma-4-E2B` raises accuracy from **70.3% → 78.4%** on unseen creators (**67.9% → 76.9%** on future videos, and **73.3% → 82.7%** on the 300-pair benchmark — beating `pplx-decider-flash-v1.3` by **+22.7 points**).
-- **Fast and cheap locally:** `TinyVir-Sc-v1.0.0` runs in **67 ms** per pair (`$0.002` electricity per 10,000 tests on a 2016 4 GB GTX 1050 Ti). `TinyVir-MM-Fast` runs in **644 ms** per pair (`$0.020` electricity per 10,000 tests) and captures **99.7%** of the full `TinyVir-MM-v1.0.0` ensemble's accuracy at 2x faster speed.
-- **Clickbait-resistant:** With `--hardened`, synthetic ALL-CAPS spam fooled rate drops from **85% → 0%**, and filler-intro rejection rises from **65% → 95%**.
+To keep comparisons honest, **script-only** models and **video + audio** models are evaluated separately below (`50%` = random coin flip).
 
-### Model Comparison (300 Unseen Creator Pairs)
+### 1. Script-Only Models vs. External Text Models (`300` Unseen Creator Pairs)
 
-| Model | Type & Size | Accuracy | Speed / Pair | Cost per 10K A/B Tests |
+| Model | Domain & Size | Accuracy | Speed / Pair | Cost per 10K Pairs |
 | :--- | :--- | :---: | :---: | :---: |
-| **`TinyVir-MM-v1.0.0`** *(Phase 2)* | Video + Audio + Script + Gemma-4 (`5.34B` ens.) | **82.7%** | 1,319 ms | `$0.040` elec / `$2.13` GPU |
-| **`TinyVir-MM-Fast`** *(Phase 2 Local)* | Video + Audio + Script (`209.5M`) | **82.7%** | 644 ms | `$0.020` elec / `$0.63` GPU |
-| **`Gemma-4-E2B-MM`** *(Phase 2 LoRA)* | Native Vision + Audio + Text (`5.13B`) | **79.0%** | 675 ms *(L4)* | `$0.020` elec / `$1.50` L4 |
-| **`TinyVir-Sc-v1.0.0`** *(Phase 1)* | Script Only (`115.8M`) | **73.3%** | **67 ms** | **`$0.002`** elec |
-| **`TinyVir-Sc-v1.1.0`** *(Zero-Shot OOD)* | Script Only, Lingbow 49K (`115.8M`) | **68.0%** | **67 ms** | **`$0.002`** elec |
-| `pplx-decider-flash-v1.3:free` | Frontier Decision (`4B`) | 60.0% | 405 ms | `$0` (free tier) |
-| `pplx-decider-v1.3:free` | Frontier Decision (`27B`) | 57.3% | 449 ms | `$0` (free tier) |
-| `nemotron-3.5-super-vl` | Cloud Frontier LLM | 56.3% | 11,076 ms | `$4.90` API |
-| `nemotron-3-ultra-550b` | Cloud Frontier LLM (`550B`) | 53.0% | 15,429 ms | `$6.71` API |
-| `TinyJev-4B-Q4_K_M` *(n=150)* | Local 4B LLM Judge | 49.3% | 6,472 ms | `$0.202` elec |
-| `Skywork-Reward-V2-Qwen3-4B` | Open-Weight Reward (`4B`) | 45.0% | 2,511 ms | `$0.078` elec / `$2.44` GPU |
+| **`TinyVir-Sc-v1.0.0`** *(Trained on Shofo)* | In-domain (`115.8M`) | **73.3%** | **67 ms** | **`$0.002`** elec |
+| **`TinyVir-Sc-v1.1.0`** *(Trained on Lingbow 49K)* | Zero-shot on Shofo (`115.8M`) | **68.0%** | **67 ms** | **`$0.002`** elec |
+| `pplx-decider-flash-v1.3:free` | Zero-shot decision (`4B`) | 60.0% | 405 ms | `$0` (free tier) |
+| `pplx-decider-v1.3:free` | Zero-shot decision (`27B`) | 57.3% | 449 ms | `$0` (free tier) |
+| `nemotron-3.5-super-vl` *(received text only)* | Zero-shot cloud LLM | 56.3% | 11.1 s | `$4.90` API |
+| `nemotron-3-ultra-550b` | Zero-shot cloud LLM (`550B`) | 53.0% | 15.4 s | `$6.71` API |
+| `TinyJev-4B-Q4_K_M` *(n=150)* | Zero-shot local LLM (`4B`) | 49.3% | 6.5 s | `$0.202` elec |
+| `Skywork-Reward-V2-Qwen3-4B` *(chat RM, off-label)* | Zero-shot reward (`4B`) | 45.0% | 2.5 s | `$0.078` elec / `$2.44` GPU |
 
-![TinyVir Phase 2 Multimodal & Phase 1 Script vs All Tested Frontier Models & Reward Models](reports/figures/01_accuracy_vs_models.png)
+> **Fairness note:** All external models were tested **zero-shot** without TikTok training, whereas `TinyVir-Sc-v1.0.0` was trained on TikTok (`Shofo`). Even `nemotron-3.5-super-vl` only received script text (not video frames). On this 300-pair sample, `TinyVir-Sc-v1.0.0` (`73.3%`) vs. `pplx-decider-flash-v1.3` (`60.0%`) still has overlapping 95% confidence bounds (`[-1.3, +28.7]` percentage points).
+
+### 2. Adding Video & Audio (`TinyVir-MM` vs. `TinyVir-Sc`, Same TikTok Videos)
+
+| Model | Unseen Creators (`20K`) | Future Videos (`20K`) | `300`-Pair Slice | Speed / Pair |
+| :--- | :---: | :---: | :---: | :---: |
+| **`TinyVir-Sc-v1.0.0`** *(Script only, `115.8M`)* | 70.3% | 67.9% | 73.3% | **67 ms** total |
+| **`TinyVir-MM-Fast`** *(+ Audio, Cuts/Motion, Keyframes, `209.5M`)* | **78.2%** | **76.9%** | **82.7%** | **`~4.49 s` end-to-end** (`644 ms` GPU neural + `3.85 s` `.mp4` decode) |
+| **`TinyVir-MM-v1.0.0`** *(`MM-Fast` + `Gemma-4-E2B` LoRA, `5.34B` ens.)* | **78.4%** | **76.9%** | **82.7%** | `~5.17 s` est. (`1.32 s` dual-GPU neural + `3.85 s` decode) |
+
+- **`TinyVir-MM-Fast`** captures **99.7%** of the full ensemble's accuracy locally on one GPU (`GTX 1050 Ti`), cutting overall errors by **27% relative** (`29.7% → 21.6%` error rate) vs. scripts alone.
+- **Clickbait safety:** With `--hardened`, synthetic ALL-CAPS spam fooled rate drops from **85% → 0%**, and filler-intro rejection rises from **65% → 95%**.
+
+---
+
+## Honest Limitations
+
+1. **TikTok-trained, not plug-and-play on YouTube yet:** Zero-shot accuracy on a personal YouTube channel (`89` videos) was **48.0%** (coin flip) until fine-tuned on that channel (**57.9%**). Across 211 cross-niche YouTube Shorts, predicted comment/like rates correlated positively (`0.29` / `0.24`), but breakout view multipliers did not (`49.9%`).
+2. **In-domain vs. new datasets:** When `TinyVir-Sc-v1.1.0` was trained on an independent TikTok dataset (`Lingbow 49K`, strict day-14 snapshots) and tested zero-shot on `Shofo`, accuracy dropped from `73.3% → 68.0%` on Frontier 300 (`59.9%` on Lingbow's own test set).
+3. **Extreme viral outliers remain unpredictable:** Even with video + audio, `0 / 20` of the hardest extreme Phase-1 outliers flipped across the 50% boundary — news events, trends, and platform algorithm boosts still drive huge spikes.
+4. **Raw video decoding takes seconds, not milliseconds:** Script scoring runs in **67 ms/pair** end-to-end. For `.mp4` files, the **644 ms/pair** `TinyVir-MM-Fast` number measures neural inference only — decoding raw `.mp4` audio/video on CPU adds **`~3.85 s/pair`** (measured on real 24s–58s test clips, **`~4.49 s/pair`** total warm).
+
+![Frontier 300 Benchmark: Multimodal Models vs. Script-Only Models](reports/figures/01_accuracy_vs_models.png)
 
 ![Phase 2 Cumulative Modality Ablation Ladder & Standalone Signals](reports/figures/04_phase2_modality_ablations.png)
 
@@ -120,17 +122,19 @@ python3 scripts/prospective_log.py log-outcome --prediction-id <PRED_ID> --video
 
 ---
 
-## Models in This Repo
+## Models at a Glance
 
-| Model | What It Uses | Best For |
+| Model | What It Reads | When to Use It |
 | :--- | :--- | :--- |
-| **`TinyVir-Sc-v1.0.0`** | Spoken script text only (`115.8M`) | Default clickbait-safe script A/B testing (`ab_score.py --hardened`) before filming. |
-| **`TinyVir-Sc-v1.1.0`** | Spoken script text only, Lingbow 49K (`115.8M`) | Cross-dataset generalization with exact day-14 follower-normalized labels. |
-| **`TinyVir-MM-Fast`** | Script + audio pacing + cuts/motion + SigLIP2 keyframes (`209.5M`) | Fast local `.mp4` A/B ranking (`mm_score.py`) on a single GPU or CPU. |
-| **`TinyVir-MM-v1.0.0`** | `TinyVir-MM-Fast` + `Gemma-4-E2B` native multimodal LoRA (`5.34B` ens.) | Highest-accuracy multimodal ranking when maximum accuracy matters. |
+| **`TinyVir-Sc-v1.0.0`** | Spoken script text only (`115.8M`) | Fast, clickbait-safe script A/B testing (`ab_score.py --hardened`) before filming. |
+| **`TinyVir-Sc-v1.1.0`** | Spoken script text only, Lingbow 49K (`115.8M`) | Testing generalization across datasets with strict day-14 follower-normalized labels. |
+| **`TinyVir-MM-Fast`** | Script + audio pacing + cuts/motion + keyframes (`209.5M`) | Practical local `.mp4` A/B ranking (`mm_score.py`) on a single GPU or CPU. |
+| **`TinyVir-MM-v1.0.0`** | `TinyVir-MM-Fast` + `Gemma-4-E2B` native LoRA (`5.34B` ens.) | Research ceiling combining lightweight visual towers with a native multimodal VLM. |
 
 ---
 
-## Full Benchmarks, Methodology & Training
+## Where to Go Next
 
-For researchers and engineers looking for 1,000-replicate cluster-bootstrapped 95% confidence intervals, modality ablation tables, temporal forward splits, within-creator macro averages, calibration error, failure recovery audits, and step-by-step training commands, see [docs/BENCHMARKS.md](docs/BENCHMARKS.md) and [experiments/01_virality_benchmarks.ipynb](experiments/01_virality_benchmarks.ipynb).
+- **Full numbers, confidence intervals & audit notes:** [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) *(every split, metric glossary, latency breakdown, calibration audit, and YouTube results)*
+- **Interactive notebook summary:** [`experiments/01_virality_benchmarks.ipynb`](experiments/01_virality_benchmarks.ipynb)
+- **How to rebuild datasets & train weights yourself:** [`docs/REPRODUCE.md`](docs/REPRODUCE.md)

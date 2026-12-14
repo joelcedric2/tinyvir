@@ -40,22 +40,22 @@ def _setup_style() -> None:
     })
 
 
-# Exact verified parameter counts in every label
+# Exact verified parameter counts, modality scope, and domain framing in every label
 META = [
     # (key_in_csv, display_label, color, group)
-    ("tinyvir_mm_v1_0_0_ensemble", "TinyVir-MM-v1.0.0 (5.34B ens., Shofo)", "#059669", "tinyvir_mm"),
-    ("system1_tinyvir_mm_fast", "TinyVir-MM-Fast (209.5M, Shofo)", "#10b981", "tinyvir_mm"),
-    ("system2_gemma4_e2b_mm", "Gemma-4-E2B-MM (5.13B / 24.6M LoRA)", "#2dd4bf", "tinyvir_g4"),
-    ("system1_calibrated_ensemble", "TinyVir-Sc-v1.0.0 (115.8M, Shofo)", "#34d399", "tinyvir"),
-    ("tinyvir_sc_v1_1_0", "TinyVir-Sc-v1.1.0 (115.8M, OOD Lingbow)", "#6ee7b7", "tinyvir_ood"),
-    ("decision_pplx_decider_flash_v1_3_4b", "pplx-decider-flash-v1.3:free (4B)", "#38bdf8", "pplx"),
-    ("decision_pplx_decider_v1_3_27b", "pplx-decider-v1.3:free (27B)", "#0ea5e9", "pplx"),
-    ("system2_frontier_nemotron_3_5_super", "nemotron-3.5-super-vl (VL MoE)", "#a78bfa", "s2_llm"),
-    ("system2_frontier_nemotron_550b", "nemotron-3-ultra (550B / A55B)", "#8b5cf6", "s2_llm"),
-    ("system2_local_tinyjev_4b_q4", "TinyJev-4B-Q4 (4B, n=150)", "#f59e0b", "local_llm"),
-    ("decision_skywork_reward_v2_qwen3_4b", "Skywork-Reward-V2-Qwen3 (4B NF4)", "#fb7185", "rm"),
-    ("decision_skywork_reward_v2_qwen3_0_6b", "Skywork-Reward-V2-Qwen3 (0.6B FP16)", "#f43f5e", "rm"),
-    ("decision_skywork_reward_v2_llama32_1b", "Skywork-Reward-V2-Llama3.2 (1.2B FP16)", "#e11d48", "rm"),
+    ("tinyvir_mm_v1_0_0_ensemble", "TinyVir-MM-v1.0.0 (5.34B ens., in-domain)", "#059669", "tinyvir_mm"),
+    ("system1_tinyvir_mm_fast", "TinyVir-MM-Fast (209.5M, in-domain)", "#10b981", "tinyvir_mm"),
+    ("system2_gemma4_e2b_mm", "Gemma-4-E2B-MM (5.13B / 24.6M LoRA, in-dom.)", "#2dd4bf", "tinyvir_g4"),
+    ("system1_calibrated_ensemble", "TinyVir-Sc-v1.0.0 (115.8M, in-domain)", "#34d399", "tinyvir"),
+    ("tinyvir_sc_v1_1_0", "TinyVir-Sc-v1.1.0 (115.8M, zero-shot OOD)", "#6ee7b7", "tinyvir_ood"),
+    ("decision_pplx_decider_flash_v1_3_4b", "pplx-decider-flash-v1.3:free (4B, zero-shot)", "#38bdf8", "pplx"),
+    ("decision_pplx_decider_v1_3_27b", "pplx-decider-v1.3:free (27B, zero-shot)", "#0ea5e9", "pplx"),
+    ("system2_frontier_nemotron_3_5_super", "nemotron-3.5-super-vl (text-only input)", "#a78bfa", "s2_llm"),
+    ("system2_frontier_nemotron_550b", "nemotron-3-ultra (550B / A55B, zero-shot)", "#8b5cf6", "s2_llm"),
+    ("system2_local_tinyjev_4b_q4", "TinyJev-4B-Q4 (4B, n=150, zero-shot)", "#f59e0b", "local_llm"),
+    ("decision_skywork_reward_v2_qwen3_4b", "Skywork-Reward-V2-Qwen3 (4B NF4, raw)", "#fb7185", "rm"),
+    ("decision_skywork_reward_v2_qwen3_0_6b", "Skywork-Reward-V2-Qwen3 (0.6B FP16, raw)", "#f43f5e", "rm"),
+    ("decision_skywork_reward_v2_llama32_1b", "Skywork-Reward-V2-Llama3.2 (1.2B FP16, raw)", "#e11d48", "rm"),
 ]
 
 CI_MAP = {
@@ -150,14 +150,16 @@ def main() -> None:
     # =========================================================================
     # Plot 1: Pairwise Accuracy with 95% Creator-Cluster CIs + Parameter Counts
     # =========================================================================
-    fig, ax = plt.subplots(figsize=(12.2, 7.6), dpi=200)
-    y_pos = np.arange(len(rdf))[::-1]
+    fig, ax = plt.subplots(figsize=(12.4, 7.9), dpi=200)
+    n_tot = len(rdf)
+    # Give a 0.7-row vertical lane between top 3 multimodal bars and bottom 10 script-only bars
+    y_pos = np.array([float(n_tot - 1 - i) + (0.7 if i < 3 else 0.0) for i in range(n_tot)])
     err_lo = (rdf["acc"] - rdf["lo"]) * 100.0
     err_hi = (rdf["hi"] - rdf["acc"]) * 100.0
     vals = rdf["acc"] * 100.0
 
     ax.barh(
-        y_pos, vals, color=rdf["color"], height=0.66, edgecolor="#0f172a", linewidth=0.8, zorder=3
+        y_pos, vals, color=rdf["color"], height=0.64, edgecolor="#0f172a", linewidth=0.8, zorder=3
     )
     ax.errorbar(
         vals, y_pos, xerr=[err_lo, err_hi], fmt="none", ecolor="#f8fafc", elinewidth=1.4, capsize=4, zorder=4
@@ -171,16 +173,24 @@ def main() -> None:
         )
 
     ax.set_yticks(y_pos)
-    ax.set_yticklabels(rdf["label"], fontsize=9.3, fontweight="bold")
-    ax.set_xlim(22, 98)
+    ax.set_yticklabels(rdf["label"], fontsize=9.1, fontweight="bold")
+    ax.set_xlim(22, 99)
+    ax.set_ylim(-0.7, float(y_pos[0]) + 0.7)
+    # Clean horizontal divider lane separating Multimodal (top 3 bars) vs. Script-Only (bottom 10 bars)
+    sep_y = float(y_pos[2] + y_pos[3]) / 2.0
+    ax.axhspan(sep_y, float(y_pos[0]) + 0.7, facecolor="#10b981", alpha=0.06, zorder=0)
+    ax.axhline(sep_y, color="#94a3b8", linestyle=":", linewidth=1.2, zorder=2)
+    ax.text(98.0, sep_y + 0.11, "▲ Multimodal (Video + Audio + Script)", ha="right", va="bottom", fontsize=8.4, fontweight="bold", color="#6ee7b7", zorder=5)
+    ax.text(98.0, sep_y - 0.12, "▼ Script-Only (Text Input Only)", ha="right", va="top", fontsize=8.4, fontweight="bold", color="#93c5fd", zorder=5)
+
     ax.set_xlabel("Pairwise Accuracy on Frontier 300 Pairs (%)  —  Error Bars = 95% Creator-Cluster CI", fontsize=10.5, labelpad=8)
-    ax.set_title("TinyVir Phase 2 Multimodal & Phase 1 Script vs. Frontier Judges & Reward Models", fontsize=13.2, fontweight="bold", pad=14)
+    ax.set_title("Frontier 300 Benchmark: Multimodal Models (Top) vs. Script-Only Models (Bottom)", fontsize=12.8, fontweight="bold", pad=14)
     ax.grid(axis="x", zorder=1)
     ax.legend(loc="lower right", facecolor="#0f172a", edgecolor="#475569", fontsize=9.5)
     ax.text(
-        0.0, -0.12,
-        "Note: Phase 2 MM-v1.0.0 combines Gemma-4-E2B-MM (5.13B, 24.6M LoRA) + MM-Fast (209.5M). Sc-v1.1.0 is zero-shot OOD on Frontier 300.",
-        transform=ax.transAxes, fontsize=8.1, color="#94a3b8",
+        0.0, -0.13,
+        "Multimodal models see keyframes, audio & script; all lower bars see script text only (even nemotron-3.5-super-vl received text only). External baselines are zero-shot.",
+        transform=ax.transAxes, fontsize=7.9, color="#94a3b8",
     )
     plt.tight_layout()
     fig.savefig(args.out_dir / "01_accuracy_vs_models.png", bbox_inches="tight")
@@ -189,7 +199,7 @@ def main() -> None:
     # =========================================================================
     # Plot 2: Accuracy vs Latency (Log Scale) & Calibration (ECE + Brier)
     # =========================================================================
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.8, 7.2), dpi=200, gridspec_kw={"width_ratios": [1.18, 1.0]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.0, 7.5), dpi=200, gridspec_kw={"width_ratios": [1.18, 1.0]})
 
     for _, r in rdf.iterrows():
         ax1.scatter(r["ms_pair"], r["acc"] * 100.0, s=150, color=r["color"], edgecolor="#f8fafc", linewidth=1.0, zorder=4)
@@ -198,7 +208,7 @@ def main() -> None:
     ax1.set_xlim(32, 34000)
     ax1.set_ylim(32, 92)
     ax1.grid(True, which="both", alpha=0.45, zorder=1)
-    ax1.set_xlabel("Latency per A/B Pair (ms, log scale — lower is faster)", fontsize=10, labelpad=7)
+    ax1.set_xlabel("Neural / API Latency per A/B Pair (ms, log scale — lower is faster)", fontsize=9.8, labelpad=7)
     ax1.set_ylabel("Pairwise Accuracy (%)", fontsize=10)
     ax1.set_title("Speed vs. Accuracy Frontier (Top-Left = Best)", fontsize=12, fontweight="bold", pad=10)
 
@@ -218,14 +228,14 @@ def main() -> None:
         "decision_skywork_reward_v2_llama32_1b": (8, -3, "left"),
     }
     short_names = {
-        "tinyvir_mm_v1_0_0_ensemble": "TinyVir-MM-v1.0.0\n(5.34B ens., 1.32s)",
-        "system1_tinyvir_mm_fast": "TinyVir-MM-Fast\n(209.5M, 644ms)",
+        "tinyvir_mm_v1_0_0_ensemble": "TinyVir-MM-v1.0.0\n(5.34B ens., 1.32s neural*)",
+        "system1_tinyvir_mm_fast": "TinyVir-MM-Fast\n(209.5M, 644ms neural*)",
         "system2_gemma4_e2b_mm": "Gemma-4-E2B-MM\n(5.13B, 675ms L4)",
         "system1_calibrated_ensemble": "TinyVir-Sc-v1.0.0\n(115.8M, 67ms)",
         "tinyvir_sc_v1_1_0": "TinyVir-Sc-v1.1.0 OOD\n(115.8M, 67ms)",
         "decision_pplx_decider_flash_v1_3_4b": "pplx-flash (4B, 405ms)",
         "decision_pplx_decider_v1_3_27b": "pplx-v1.3 (27B, 449ms)",
-        "system2_frontier_nemotron_3_5_super": "nemotron-3.5-vl (11.1s)",
+        "system2_frontier_nemotron_3_5_super": "nemotron-3.5 (text, 11.1s)",
         "system2_frontier_nemotron_550b": "nemotron-550B (15.4s)",
         "system2_local_tinyjev_4b_q4": "TinyJev (4B, 6.5s)",
         "decision_skywork_reward_v2_qwen3_4b": "Skywork (4B, 2.5s)",
@@ -238,6 +248,11 @@ def main() -> None:
             short_names[r["key"]], (r["ms_pair"], r["acc"] * 100.0),
             xytext=(dx, dy), textcoords="offset points", fontsize=7.5, color="#f1f5f9", ha=ha,
         )
+    ax1.text(
+        0.0, -0.14,
+        "*MM latencies time neural/LGBM forward passes (excludes .mp4 decode). MM-v1.0.0 sums GTX 1050 Ti + L4.",
+        transform=ax1.transAxes, fontsize=7.6, color="#94a3b8",
+    )
 
     yp2 = np.arange(len(rdf))[::-1]
     h = 0.36
@@ -250,6 +265,11 @@ def main() -> None:
     ax2.set_xlabel("Error (lower is better calibrated)", fontsize=10, labelpad=7)
     ax2.set_title("Calibration Quality (ECE & Brier)", fontsize=12, fontweight="bold", pad=10)
     ax2.legend(loc="upper right", facecolor="#0f172a", edgecolor="#475569", fontsize=8.5)
+    ax2.text(
+        0.0, -0.14,
+        "TinyVir uses val-fit Platt scaling; Skywork shows raw unscaled logits (0.05–0.12 post-temp ECE).",
+        transform=ax2.transAxes, fontsize=7.6, color="#94a3b8",
+    )
 
     plt.tight_layout()
     fig.savefig(args.out_dir / "02_accuracy_vs_latency_and_calibration.png", bbox_inches="tight")
