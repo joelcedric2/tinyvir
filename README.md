@@ -1,6 +1,6 @@
 # TinyVir
 
-TinyVir helps short-form creators choose **which script or `.mp4` video cut to post** before uploading. Given two or more options, it predicts which one is more likely to earn higher audience engagement (comments, shares, saves, likes, and reach) locally, without paying for massive cloud AI or favoring accounts just because they already have millions of followers.
+TinyVir helps you test short-form ideas **before you hit publish**. Feed it two or more draft scripts — or finished `.mp4` edits — and it ranks which version is most likely to earn comments, shares, saves, likes, and reach, running locally on your own machine with no cloud API fees.
 
 ---
 
