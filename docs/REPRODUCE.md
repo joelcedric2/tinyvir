@@ -1,6 +1,9 @@
 # Reproducing TinyVir Datasets, Model Weights, and Benchmarks
 
-This guide is for developers and researchers who want to **rebuild the datasets from scratch, train model weights, or re-run the evaluation suites** reported in [`docs/BENCHMARKS.md`](BENCHMARKS.md).
+This guide is for developers and researchers who want to **rebuild the datasets from scratch, train model weights, or re-run the evaluation suites** reported in [`docs/BENCHMARKS.md`](BENCHMARKS.md):
+
+- **`TinyVir-Sc` (`Sc` = Script-Only):** `TinyVir-Sc-v1.0.0` & `TinyVir-Sc-v1.1.0` — spoken script text only.
+- **`TinyVir-MM` (`MM` = Multimodal):** `TinyVir-MM-Fast` & `TinyVir-MM-v1.0.0` — spoken script + audio pacing + cuts/motion + visual keyframes.
 
 If you only want to **use** TinyVir on your own scripts or videos, start with the Quickstart in [`README.md`](../README.md).
 

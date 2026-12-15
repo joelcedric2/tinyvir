@@ -1,6 +1,9 @@
 # TinyVir Technical Benchmarks, Fairness Disclosures & Audit Record
 
-Full quantitative results, 1,000-replicate creator-cluster 95% confidence intervals, Phase 2 multimodal ablations, latency breakdowns, calibration comparisons, and independent audit disclosures for **TinyVir (`TinyVir-Sc-v1.0.0`, `TinyVir-Sc-v1.1.0`, `TinyVir-MM-Fast`, `TinyVir-MM-v1.0.0`)**.
+Full quantitative results, 1,000-replicate creator-cluster 95% confidence intervals, Phase 2 multimodal ablations, latency breakdowns, calibration comparisons, and independent audit disclosures for **TinyVir**:
+
+- **`TinyVir-Sc` (`Sc` = Script-Only):** `TinyVir-Sc-v1.0.0` & `TinyVir-Sc-v1.1.0` — spoken script text only (before filming).
+- **`TinyVir-MM` (`MM` = Multimodal):** `TinyVir-MM-Fast` & `TinyVir-MM-v1.0.0` — spoken script + audio pacing + cuts/motion + visual keyframes (finished videos).
 
 For plain-English usage instructions, start with [`README.md`](../README.md). To rebuild datasets or train checkpoints yourself, see [`docs/REPRODUCE.md`](REPRODUCE.md).
 
